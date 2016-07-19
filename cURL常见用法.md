@@ -1,0 +1,39 @@
+---
+layout: page
+title: cURL常见用法
+permalink: /curl/
+---
+## cURL常见用法 ##
+
+cURL是一个常用的linux命令行工具，它可以模仿浏览器发送各种HTTP请求。  
+最简单的用法：```$ curl http://127.0.0.1:80```或```$ curl http://qq.com```  
+#### HTTP命令(-X)
+```$ curl -X DELETE http://某域名.com/某资源id ``` 表示删除某个资源
+#### HTTP表单数据(-d)
+```
+$ curl -X POST http://某域名.com -d 'field1=value1&field2=value2'
+```
+```
+$ curl -X POST http://127.0.0.1:5984/demo \
+            -d '{"company": "Example, Inc."}'
+```
+上例是向couchdb的demo数据库中添加文档的例子。
+
+#### HTTP头(-H)
+```
+$ curl -H 'Content-Type: application/json' \
+            -X POST http://127.0.0.1:5984/demo \
+            -d '{"company": "Example, Inc."}'
+```
+在http头中指定了POST数据是json格式的。
+
+#### 操作cookie(-c -b)
+```
+$ curl -c cookiec.txt  http://www.linux.com
+```
+从服务器返回的cookie数据被保存到了cookiec.txt文件中。
+
+```
+$ curl -b cookiec.txt http://www.linux.com
+```
+把cookiec.txt文件中数据当cookie发给服务器。-c和-b参数相结合就模拟了浏览器的cookie功能。
