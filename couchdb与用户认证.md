@@ -18,7 +18,13 @@ title: couchdb与用户认证
        -H 'Content-Type:application/x-www-form-urlencoded' \
        -d 'name=anna&password=secret'
 ```
+或通过域名登录：
+```
+curl -vX POST https://dev.imaicloud.com/signin \
+       -H 'Content-Type:application/x-www-form-urlencoded' \
+       -d 'name=anna&password=secret'
 
+```
 增加一个数据库，测试cookie认证
 ```
  curl -vX PUT http://10.0.7.105:5984/mydatabase \
