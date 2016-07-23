@@ -37,3 +37,9 @@ $ curl -c cookiec.txt  http://www.linux.com
 $ curl -b cookiec.txt http://www.linux.com
 ```
 把cookiec.txt文件中数据当cookie发给服务器。-c和-b参数相结合就模拟了浏览器的cookie功能。
+
+直接在命令行上模拟cookie的写法：
+```
+ curl -vX PUT http://10.0.7.105:5984/mydatabase \
+       --cookie AuthSession=YW5uYTo1Nzg2MzU4RTqigPm9-aUOs2Q7qaBZcTRvvOUCHg 
+```
