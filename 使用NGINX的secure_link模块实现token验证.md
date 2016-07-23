@@ -45,9 +45,9 @@ proxy_pass http://jd.com;     # token有效，中继到后台应用
 echo -n '2147483647payload secret' | \
     openssl md5 -binary | openssl base64 | tr +/ -_ | tr -d = 
 ```
-其中2147483647是1970年以来的毫秒数，到2038-1-19 (GMT)过期。载荷字符串是'payload'，密码是'secret'
+其中2147483647是1970年以来的毫秒数，到2038-1-19 (GMT)过期。载荷字符串是'payload'，密码是'secret'。算法的输出结果：```TX7ZNGJJNqtHviTmMr-DDQ```
 
-具体的cookie：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload
+验证时的cookie内容：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload
 
 ## 后续设想
 
