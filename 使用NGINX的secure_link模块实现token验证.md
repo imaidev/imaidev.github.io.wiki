@@ -15,14 +15,14 @@ linux下执行命令（openssl可能需要安装）：
 ```
 echo -n '被散列的字符串' | openssl md5 -binary | openssl base64 | tr +/ -_ | tr -d =
 ```
-(输出是一个22个字符的字符串，如TX7ZNGJJNqtHviTmMr-DDQ)
+(输出是一个22个字符的字符串，如TX7ZNGJJNqtHviTmMr-DDQ)  
 缜密地设计'被散列的字符串'就可以实现对载荷的签名，如```'被散列的字符串'=过期时间+载荷+密码```
 
 NGINX的secure_link扩展模块支持上述算法，所以可以用来检验token的有效性
 ## imaicloud的token标准
-imaicloud_expires = 过期时间（自1970年的毫秒数）
-imaicloud_payload = 载荷，是[base64url](http://tools.ietf.org/html/rfc4648#section-5)编码的字符串
-imaicloud_md5 = 数字签名，22个字符的md5结果
+- imaicloud_expires = 过期时间（自1970年的毫秒数）
+- imaicloud_payload = 载荷，是[base64url](http://tools.ietf.org/html/rfc4648#section-5)编码的字符串
+- imaicloud_md5 = 数字签名，22个字符的md5结果
 
 ## NGINX的配置文件写法
 ```
@@ -47,7 +47,10 @@ echo -n '2147483647payload secret' | \
 ```
 其中2147483647是1970年以来的毫秒数，到2038-1-19 (GMT)过期。载荷字符串是'payload'，密码是'secret'
 
+具体的cookie：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload
+
 ## 后续设想
 
-密码应替换为租户的API key secret，但nginx如何获取。或者使用一样的密钥，需要和token的生成应用（IAM）保持密钥同步。
+密码应替换为租户的API key secret，但nginx如何获取？或者使用一样的密钥，需要和token的生成应用（IAM）保持密钥同步。
+
 载荷格式需要设计。
