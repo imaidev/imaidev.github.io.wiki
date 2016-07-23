@@ -7,7 +7,7 @@
 ## token的传递方式
 1. 使用cookie，即http头中的cookie域
 2. 使用http头的Authorization域，这好像是OAuth标准，如Authorization: Bearer 2YotnFZFEjr1zCsicMWpAA.adf4661fe6715ed
-3. 使用url参数，如res.html?token=xxxxxx
+3. 使用url参数，如res.html?token=xxxxxx  
 对于imaicloud首先支持第一种
 
 ## token的算法
