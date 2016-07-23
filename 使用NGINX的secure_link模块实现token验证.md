@@ -8,7 +8,7 @@
 1. 使用cookie，即http头中的cookie域
 2. 使用http头的Authorization域，这好像是OAuth标准，如Authorization: Bearer 2YotnFZFEjr1zCsicMWpAA.adf4661fe6715ed
 3. 使用url参数，如res.html?token=xxxxxx  
-对于imaicloud首先支持第一种
+利用NGINX的secure_link模块，第1种和第3种都很容易支持。第2种可能也能实现。
 
 ## token的算法
 linux下执行命令（openssl可能需要安装）：
