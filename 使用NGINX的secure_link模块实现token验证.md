@@ -43,7 +43,7 @@ proxy_pass http://jd.com;     # token有效，中继到后台应用
 上例中使用的签名算法是：
 ```
 echo -n '2147483647payload secret' | \
-    openssl md5 -binary | openssl base64 | tr +/ -_ | tr -d = >t.tt
+    openssl md5 -binary | openssl base64 | tr +/ -_ | tr -d = 
 ```
 其中2147483647是1970年以来的毫秒数，到2038-1-19 (GMT)过期。载荷字符串是'payload'，密码是'secret'
 
