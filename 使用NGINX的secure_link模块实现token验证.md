@@ -23,6 +23,7 @@ NGINX的secure_link扩展模块支持上述算法，所以可以用来检验toke
 - imaicloud_expires = 过期时间（自1970年的毫秒数）
 - imaicloud_payload = 载荷，是[base64url](http://tools.ietf.org/html/rfc4648#section-5)编码的字符串
 - imaicloud_md5 = 数字签名，22个字符的md5结果
+- imaicloud_role = 角色，如果多个则用逗号隔开(?)。按说，角色应放在payload中，放在外面为了便于nginx解析
 
 ## NGINX的配置文件写法
 ```
@@ -37,6 +38,10 @@ location /someresource/ {
     if ($secure_link = "0") {
         return 410;       # 签名相符，但过期
     }
+
+    if ($cookie_imaicloud_role !~* "*admin*") {
+        return 401;        # 未经授权，当前的URL需要admin角色才可以访问（正则表达式可能写得不对）
+}
 proxy_pass http://jd.com;     # token有效，中继到后台应用
 }
 ```
@@ -50,8 +55,12 @@ echo -n '2147483647payload secret' | \
 验证时的cookie内容：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload
 
 ## 授权
-
-以上只是解决了用户的认证问题，还有授权问题需要处理。载荷中含有用户的角色信息，需要根据检查当前用户包含的角色是否可以访问当前的URL。也可以用NGIX的配置文件实现，具体方法是用正则表达式匹配载荷中的角色id，如果与URL切合的角色id存在就让请求通过。（具体的写法之后补上）
+以下nginx配置解决“基于角色的授权”问题：
+```
+    if ($cookie_imaicloud_role !~* "*admin*") {
+        return 401;        # 未经授权，当前的URL需要admin角色才可以访问（正则表达式可能写得不对）
+```
+当上述配置位于某个nginx配置文件的某个server（虚拟主机）的某个location（URL路径）下时，表示只有授权的角色才可以访问这些资源。
 
 ## 后续设想
 
