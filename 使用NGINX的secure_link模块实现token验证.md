@@ -52,7 +52,7 @@ echo -n '2147483647payload secret' | \
 ```
 其中2147483647是1970年以来的毫秒数，到2038-1-19 (GMT)过期。载荷字符串是'payload'，密码是'secret'。算法的输出结果：```TX7ZNGJJNqtHviTmMr-DDQ```
 
-验证时的cookie内容：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload
+验证时的cookie内容：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload  
 (以上验证没有对role签名，实际应加上，即``` secure_link_md5 "$secure_link_expires$cookie_imaicloud_payload$cookie_imaicloud_role secret";```。当然，md5签名时也要加上role，如```'2147483647payloadadmin secret'```)
 
 ## 授权
