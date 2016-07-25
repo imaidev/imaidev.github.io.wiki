@@ -53,6 +53,7 @@ echo -n '2147483647payload secret' | \
 其中2147483647是1970年以来的毫秒数，到2038-1-19 (GMT)过期。载荷字符串是'payload'，密码是'secret'。算法的输出结果：```TX7ZNGJJNqtHviTmMr-DDQ```
 
 验证时的cookie内容：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload
+(上述例子没有对role签名，应加上)
 
 ## 授权
 以下nginx配置解决“基于角色的授权”问题：
