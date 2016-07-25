@@ -49,8 +49,13 @@ echo -n '2147483647payload secret' | \
 
 验证时的cookie内容：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload
 
+## 授权
+
+以上只是解决了用户的认证问题，还有授权问题需要处理。载荷中含有用户的角色信息，需要根据检查当前用户包含的角色是否可以访问当前的URL。也可以用NGIX的配置文件实现，具体方法是用正则表达式匹配载荷中的角色id，如果与URL切合的角色id存在就让请求通过。（具体的写法之后补上）
+
 ## 后续设想
 
-密码应替换为租户的API key secret，但nginx如何获取？或者使用一样的密钥，需要和token的生成应用（IAM）保持密钥同步。
+密码（即上面的secret）需要NGINX和token的发放程序（如IAM）保持同步。从安全性考虑，可以每天更换一个密码。具体方法是日期当key，随机数当value，生成一批，共享给IAM和NGINX。为防止凌晨零点出现密码切换带来的昨天的token失效，需要使用昨天和今天的密码各检验一次，有一个有效即可。
 
-载荷格式需要设计。
+载荷和内容和格式需要设计，如用户id、名称、类型、组织id等。
+
