@@ -39,8 +39,8 @@ location /someresource/ {
         return 410;       # 签名相符，但过期
     }
 
-    if ($cookie_imaicloud_role !~* "*admin*") {
-        return 401;        # 未经授权，当前的URL需要admin角色才可以访问（正则表达式可能写得不对）
+    if ($cookie_imaicloud_role !~* "\badmin\b") {
+        return 401;        # 未经授权，当前的URL需要admin角色才可以访问
 }
 proxy_pass http://jd.com;     # token有效，中继到后台应用
 }
