@@ -20,11 +20,4 @@ curl -vX POST https://dev.imaicloud.com/couchdb/_session \
 Set-Cookie: AuthSession=amFuOjU3ODY0NzU1Otyly0ka4T1Y5FGB0Q8yfZGfmvbq;
 ```
 
-## 取用户信息
-登录后就可以利用cookie中```AuthSession```来获取用户信息了，含授权信息。取用户信息的请求：  
-```
-curl -vX GET https://dev.imaicloud.com/couchdb/_users/org.couchdb.user:jan \
-      --cookie AuthSession=amFuOjU3ODY0NzU1Otyly0ka4T1Y5FGB0Q8yfZGfmvbq
-```
-响应如下：
 
