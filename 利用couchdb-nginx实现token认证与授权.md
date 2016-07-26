@@ -36,7 +36,9 @@ info: {authentication_db: "_users",authentication_handlers: [\
 
 ## 生成token
 将userCtx发给后台的token生成程序来生成token。算法见：[使用NGINX的secure_link模块实现token验证](使用NGINX的secure_link模块实现token验证)
-将token写入cookie中：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload; imaicloud_role=_admin,compdev,appdev
+将token写入cookie中：
+```imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload; imaicloud_role=_admin,compdev,appdev
+```
 
 ## NGINX检验token
 见[使用NGINX的secure_link模块实现token验证](使用NGINX的secure_link模块实现token验证)
