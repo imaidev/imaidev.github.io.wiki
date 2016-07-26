@@ -1,1 +1,2 @@
-订单
+token的检验依赖nginx，参考[使用NGINX的secure_link模块实现token验证](使用NGINX的secure_link模块实现token验证)。
+token的生成过程可分成两大步：用户凭据的检验和生成token。其中用户凭据的检验依靠couchdb。另，使用couchdb管理角色，完成授权。
