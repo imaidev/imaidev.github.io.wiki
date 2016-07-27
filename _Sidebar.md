@@ -6,4 +6,4 @@
 * [用户与角色](用户与角色)
 * [ethercalc使用的几点经验](ethercalc使用的几点经验)
 * [使用NGINX的secure_link模块实现token验证](使用NGINX的secure_link模块实现token验证)
-* [利用couchdb nginx实现token认证与授权](利用couchdb nginx实现token认证与授权)
+* [利用couchdb 实现用户认证](利用couchdb nginx实现token认证与授权)
