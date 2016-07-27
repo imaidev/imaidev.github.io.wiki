@@ -1,5 +1,3 @@
-# ethercalc使用的几点经验
-
 ## 文档编号
 当多sheet的excel被上传到ethercalc后，文档编号会带有等号前缀，如http://ethercalc.imaicloud.com/=yy71z8e6eb 
 
