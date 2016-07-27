@@ -1,10 +1,3 @@
----
-layout: page
-title: cURL常见用法
-permalink: /curl/
----
-## cURL常见用法 ##
-
 cURL是一个常用的linux命令行工具，它可以模仿浏览器发送各种HTTP请求。  
 最简单的用法：```$ curl http://127.0.0.1:80```或```$ curl http://qq.com```  
 #### HTTP命令(-X)
