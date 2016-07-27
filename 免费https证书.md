@@ -1,8 +1,3 @@
----
-layout: page
-title: 免费https证书
----
-
 letsencrypt.org可以发放免费的https证书。
 
 ## 原理
