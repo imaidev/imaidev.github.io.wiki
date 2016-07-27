@@ -1,8 +1,3 @@
----
-layout: page
-title: couchdb与用户认证
----
-
 ## 基础认证（--user可以简写为-u）
 1. ```curl --user anna:secret  https://couchdb.imaicloud.com/_config```
 2. ```curl https://anna:secret@couchdb.imaicloud.com/_config```
