@@ -23,13 +23,13 @@ NGINX的secure_link扩展模块支持上述算法，所以可以用来检验toke
 - imaicloud_expires = 过期时间（自1970年的毫秒数）
 - imaicloud_payload = 载荷，是[base64url](http://tools.ietf.org/html/rfc4648#section-5)编码的字符串
 - imaicloud_md5 = 数字签名，22个字符的md5结果
-- imaicloud_role = 角色，如果多个则用逗号隔开(?)。按说，角色应放在payload中，放在外面为了便于nginx解析
+- imaicloud_role = 角色，如果多个则用"|"隔开。按说，角色应放在payload中，放在外面为了便于nginx解析
 
 ## NGINX的配置文件写法
 ```
 location /someresource/ {
     secure_link $cookie_imaicloud_md5,$cookie_imaicloud_expires;
-    secure_link_md5 "$secure_link_expires$cookie_imaicloud_payload secret";
+    secure_link_md5 "$secure_link_expires$cookie_imaicloud_payload$cookie_imaicloud_role secret";
 
     if ($secure_link = "") {
         return 403;       # 表示签名不相符
@@ -42,24 +42,23 @@ location /someresource/ {
     if ($cookie_imaicloud_role !~* "\badmin\b") {
         return 401;        # 未经授权，当前的URL需要admin角色才可以访问
 }
-proxy_pass http://jd.com;     # token有效，中继到后台应用
+proxy_pass http://127.0.0.1:8000;     # token有效，中继到后台应用
 }
 ```
 上例中使用的签名算法是：
 ```
-echo -n '2147483647payload secret' | \
+echo -n '2147483647payloadadmin secret' | \
     openssl md5 -binary | openssl base64 | tr +/ -_ | tr -d = 
 ```
-其中2147483647是1970年以来的毫秒数，到2038-1-19 (GMT)过期。载荷字符串是'payload'，密码是'secret'。算法的输出结果：```TX7ZNGJJNqtHviTmMr-DDQ```
+其中2147483647是1970年以来的毫秒数，到2038-1-19 (GMT)过期。载荷字符串是'payload'，角色是admin，密码是'secret'。算法的输出结果：```8FvHpp_h1wzawohuW8KJqw```
 
-验证时的cookie内容：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload  
-_(以上验证没有对role签名，实际应加上，即``` secure_link_md5  "$secure_link_expires$cookie_imaicloud_payload$cookie_imaicloud_role secret";```。当然，md5签名时也要加上role，如```'2147483647payloadadmin secret'```)_
+验证时的cookie内容：imaicloud_expires=2147483647; imaicloud_md5=TX7ZNGJJNqtHviTmMr-DDQ; imaicloud_payload=payload; imaicloud_role=admin  
 
 ## 授权
 以下nginx配置解决“基于角色的授权”问题：
 ```
-    if ($cookie_imaicloud_role !~* "*admin*") {
-        return 401;        # 未经授权，当前的URL需要admin角色才可以访问（正则表达式可能写得不对）
+    if ($cookie_imaicloud_role !~* "\badmin\b") {
+        return 401;        # 未经授权，当前的URL需要admin角色才可以访问(正则表达式\b表示匹配单词的开始或结束)
 ```
 当上述配置位于某个nginx配置文件的某个server（虚拟主机）的某个location（URL路径）下时，表示只有授权的角色才可以访问这些资源。
 
@@ -67,5 +66,5 @@ _(以上验证没有对role签名，实际应加上，即``` secure_link_md5  "$
 
 密码（即上面的secret）需要NGINX和token的发放程序（如IAM）保持同步。从安全性考虑，可以每天更换一个密码。具体方法是日期当key，随机数当value，生成一批，共享给IAM和NGINX。为防止凌晨零点出现密码切换带来的昨天的token失效，需要使用昨天和今天的密码各检验一次，有一个有效即可。
 
-载荷和内容和格式需要设计，如用户id、名称、类型、组织id等。
+载荷和内容和格式需要设计，如用户id、名称、类型、组织id等。内容可以使用json格式，但需要[base64url](http://tools.ietf.org/html/rfc4648#section-5)转码。
 
