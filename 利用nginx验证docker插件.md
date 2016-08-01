@@ -1,6 +1,6 @@
 ## docker插件发现
 验证环境Ubuntu 14.04.3 LTS，首先在```/etc/docker/plugins```建一个文本文件，名为webbauthz.spec，内容是```tcp://localhost:8100```
-docker扫描到这个文件后，会发送```localhost:8100/Plugin.Activate```发请求来握手，请求的响应决定了插件的类型（本验证返回“authz”，表示授权插件）
+docker扫描到这个文件后，会发送```localhost:8100/Plugin.Activate```请求来握手，请求的响应决定了插件的类型（本验证返回“authz”，表示授权插件）
 
 [docker官方插件说明](https://docs.docker.com/engine/extend/plugins_authorization/)
 ## nginx的安装与配置
