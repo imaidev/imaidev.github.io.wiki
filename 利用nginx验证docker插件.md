@@ -2,7 +2,7 @@
 验证环境Ubuntu 14.04.3 LTS，首先在```/etc/docker/plugins```建一个文本文件，名为webbauthz.spec，内容是```tcp://localhost:8100```
 docker扫描到这个文件后，会向这个地址的```/Plugin.Activate```发请求来握手，这个地址的响应决定了插件的类型（本验证返回“authz”）
 
-[这里到docker官方插件说明文档](https://docs.docker.com/engine/extend/plugins_authorization/)
+[docker官方插件说明](https://docs.docker.com/engine/extend/plugins_authorization/)
 ## nginx的安装与配置
 标准版的nginx无法返回json值，所以[安装了一个echo第三方插件](https://github.com/wbwangk/wbwangk.github.io/blob/master/_posts/2016-08-01-Nginx%E5%AE%89%E8%A3%85echo%E6%8F%92%E4%BB%B6.md)
 下面是nginx的配置文件：
