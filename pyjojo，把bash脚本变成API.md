@@ -24,7 +24,7 @@ pyjojo默认监听3000端口，可以用浏览器访问```localhost:3000```测�
 apt-get install apache2-utils
 ```
 安装成功后执行一个命令测试一下：```htpasswd --help```
-在生成一个密码测试一下：```htpasswd -nb wbwang 123```。系统会显示```wbwang:$apr1$GfIUY8Yf$OuMYbvtJ.gDasIn3wvGvn1```
+再生成一个密码测试一下：```htpasswd -nb wbwang 123```。系统会显示```wbwang:$apr1$GfIUY8Yf$OuMYbvtJ.gDasIn3wvGvn1```
 这就是生成的密码文件。这个文件可以直接被apache httpd或nginx解析，实现http基础认证。用户名wbwang，密码是123。
 
 ## 正式验证pyjojo ##
@@ -65,3 +65,4 @@ curl -XPOST http://localhost:3000/scripts/htpasswd -H "Content-Type: application
     "stdout": ["jojo_return_value user=wbwang", "jojo_return_value htpasswd=wbwang:$apr1$Q3sWEa2V$6de019fnluH.v9N0kV50M0"]}
 ```
 注意，即使用户名口令不变，每次调用htpasswd生成的密码文件也会不同。因为有个随机数当加密盐，但并不影响密码的解析。
+至此，htpasswd工具就被包装成了一个API，API地址是：```localhost:3000/scripts/htpasswd```。这个API的输入输出都是json字符串。
