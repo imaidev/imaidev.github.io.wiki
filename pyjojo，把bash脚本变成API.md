@@ -5,6 +5,7 @@
 ```
 apt-get install python-pip
 ```
+如果是centos，则先安装```yum install epel-release```再执行```yum install python-pip```
 然后用pip装pyjojo：
 ```
 pip install pyjojo
@@ -65,4 +66,5 @@ curl -XPOST http://localhost:3000/scripts/htpasswd -H "Content-Type: application
     "stdout": ["jojo_return_value user=wbwang", "jojo_return_value htpasswd=wbwang:$apr1$Q3sWEa2V$6de019fnluH.v9N0kV50M0"]}
 ```
 注意，即使用户名口令不变，每次调用htpasswd生成的密码文件也会不同。因为有个随机数当加密盐，但并不影响密码的解析。
+
 至此，htpasswd工具就被包装成了一个API，API地址是：```localhost:3000/scripts/htpasswd```。这个API的输入输出都是json字符串。
