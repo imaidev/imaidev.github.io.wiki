@@ -23,7 +23,6 @@ pyjojo默认监听3000端口，可以用浏览器访问```localhost:3000```测�
 ```
 apt-get install apache2-utils
 ```
-其实，如果直接执行htpasswd命令，ubuntu会提示安装apache2-utils
 安装成功后执行一个命令测试一下：```htpasswd --help```
 在生成一个密码测试一下：```htpasswd -nb wbwang 123```。系统会显示```wbwang:$apr1$GfIUY8Yf$OuMYbvtJ.gDasIn3wvGvn1```
 这就是生成的密码文件。这个文件可以直接被apache httpd或nginx解析，实现http基础认证。用户名wbwang，密码是123。
