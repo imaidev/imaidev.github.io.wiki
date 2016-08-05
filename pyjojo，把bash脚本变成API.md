@@ -3,7 +3,7 @@
 使用ubunt14TLS做的验证，它已经默认装了python2.7.6和ython3.4.0。
 安装pip，是python应用的部署工具：
 ```
-apt-get install pip
+apt-get install python-pip
 ```
 然后用pip装pyjojo：
 ```
