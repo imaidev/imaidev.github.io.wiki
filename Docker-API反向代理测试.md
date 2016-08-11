@@ -12,7 +12,7 @@ vi /usr/lib/systemd/system/docker.service
 确保一下内容加入这个文件。这个设置为了让linux在重启后自动执行服务。  
 ```
 [Service]
-ExecStart=/usr/bin/dockerd -H tcp://10.0.7.105:2375
+ExecStart=/usr/bin/dockerd -H tcp://10.0.7.105:2375 -H fd://
 ```  
 然后执行  
 ```
