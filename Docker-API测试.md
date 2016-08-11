@@ -18,15 +18,12 @@ ExecStart=/usr/bin/dockerd -H tcp://10.0.7.105:2375
 ```
 service docker start
 ```  
-检查设置结果用：  
-```
-ps aux | grep docker | grep -v grep
-```  
 换一台机器，执行  
 ```
 docker -H tcp://10.0.7.105:2375 ps
 ```  
-从结果可以看出docker ps访问的7.105机器上的docker环境，而不是本机的。
+（执行结果略）
+从结果可以看到docker ps访问的7.105机器上的docker环境，而不是本机的。
 如果执行以下命令会看到报错：  
 ```
 docker --tls=true -H tcp://10.0.7.105:2375 ps
