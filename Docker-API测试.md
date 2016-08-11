@@ -1,8 +1,9 @@
+### 测试环境
 ```
 CentOS 7.0，docker 1.12
 API version 1.23（ 如Get https://127.0.0.1:2375/v1.23/containers/json）
 ```
-
+### 将docker改为远程访问
 修改配置文件：  
 ```
 service docker stop
