@@ -61,4 +61,4 @@ docker -H localhost:2375 ps
 ```
 ./configure --prefix=/opt/nginx --with-stream --with-stream_ssl_module
 ```
-
+但实测没有调试通过，不知道原因。
