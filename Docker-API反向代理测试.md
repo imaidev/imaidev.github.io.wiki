@@ -57,4 +57,8 @@ docker -H localhost:2375 ps
 会发现执行结果是56.2这台机器上的，而不是本地的。
 ### 用TLS保护Docker API网络连接
 需要建立一个CA来产生证书，参考[这里](https://docs.docker.com/engine/security/https/)。
+如果用NGINX来建立TLS连接，则需要部署stream_ssl_module模块。则安装nginx使用一下命令：
+```
+./configure --prefix=/opt/nginx --with-stream --with-stream_ssl_module
+```
 
