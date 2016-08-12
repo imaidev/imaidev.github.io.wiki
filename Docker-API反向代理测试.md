@@ -16,6 +16,7 @@ ExecStart=/usr/bin/dockerd -H tcp://10.0.7.105:2375 -H fd://
 ```  
 然后执行  
 ```
+systemctl daemon-reload
 service docker start
 ```  
 换一台机器，执行  
