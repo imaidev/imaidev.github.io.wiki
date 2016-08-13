@@ -39,7 +39,7 @@ server {
     ssl_certificate_key  /etc/letsencrypt/live/imaicloud.com/privkey.pem;
 ```
 nginx重新装载配置文件。然后就可以用浏览器访问```https://imaicloud.com```来测试了。
-### 自动续订
+### 自动续订(renew)
 letsencrypt的证书的有效期是90天。如果想续订，执行：
 ```
 $ sudo certbot renew --dry-run
