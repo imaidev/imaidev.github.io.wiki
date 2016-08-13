@@ -1,4 +1,4 @@
-letsencrypt.org可以发放免费的https证书。
+letsencrypt.org可以发放免费的https证书。以下操作在CentOS7下。
 
 ## 原理
 
