@@ -46,7 +46,7 @@ Nginx的相关配置：
                 listen 443;
                 server_name dockerui.imaicloud.com;
                 location /webb/ {
-                        proxy_pass http://127.0.0.1:3003;
+                        proxy_pass http://10.0.7.107:3003;
 ```
 以上配置省去了ssl相关部分。上述配置使dockerui.imaicloud.com/webb/反向代理到了logstash github插件的3003端口。
 
@@ -64,4 +64,6 @@ github的webhook的请求体是一个json对象，部分节选：
 ```
 根据配置文件```command => "echo %{[commits][0][message]}"```，会通过echo命令输出内容：```Update README.md```
 
-如果把echo命令改成```docker build https://github.com/imaidev/pyjojo-utils.git```，则任何对于库imaidev/pyjojo-utils的修改都会触发该库的docker镜像的重新构建（库的根目录下需要有Dockerfile文件）。
+如果把echo命令改成```docker build https://github.com/imaidev/pyjojo-utils.git```，则任何对于库imaidev/pyjojo-utils的修改都会触发该库的docker镜像的重新构建（需要在库的根目录下定义Dockerfile文件）。
+
+以上就是hub.docker.com（或阿里云doker镜像库）实现github自动构建的原理。
