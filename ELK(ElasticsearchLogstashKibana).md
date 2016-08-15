@@ -1,7 +1,7 @@
 ### 容器方式启动Elasticsearch
-[参考](https://hub.docker.com/_/elasticsearch/)
+[参考](https://hub.docker.com/_/elasticsearch/)，验证环境位于10.0.7.107
 ```
-docker run -d -v "$PWD/esdata":/usr/share/elasticsearch/data  \
- -v "$PWD/config":/usr/share/elasticsearch/config \
--p 9200:9200 -p 9300:9300 -Des.node.name="TestNode" -name elasticsearch elasticsearch
+docker pull registry.cn-hangzhou.aliyuncs.com/imaidev/elasticsearch
+docker run -d -v /opt/v-es/data:/usr/share/elasticsearch/data  \
+-p 9200:9200 -p 9300:9300 registry.cn-hangzhou.aliyuncs.com/imaidev/elasticsearch
 ```
