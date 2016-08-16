@@ -66,4 +66,4 @@ github的webhook的请求体是一个json对象，部分节选：
 
 如果把echo命令改成```docker build https://github.com/imaidev/pyjojo-utils.git```，则任何对于库imaidev/pyjojo-utils的修改都会触发该库的docker镜像的重新构建（需要在库的根目录下定义Dockerfile文件）。
 
-以上就是hub.docker.com（或阿里云doker镜像库）实现github自动构建的原理。
+这也是hub.docker.com（或阿里云doker镜像库）实现github自动构建的原理。真正要实用化,必然涉及构建事件的合并,设定构建的时间间隔,毕竟构建一次比较费时。
