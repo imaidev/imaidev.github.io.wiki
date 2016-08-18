@@ -13,4 +13,4 @@
 * [前端消息共享服务](前端消息共享服务)
 * [利用Logstash实现webhook](利用Logstash实现webhook)
 * [使用postfix搭建邮件发送服务器](使用postfix搭建邮件发送服务器)
-* [利用Logstash实现邮件发送REST服务](利用Logstash实现邮件发送REST服务)
+* [利用Logstash-Postfix实现邮件发送REST服务](利用Logstash-Postfix实现邮件发送REST服务)
