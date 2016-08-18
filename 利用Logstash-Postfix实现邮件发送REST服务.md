@@ -3,7 +3,7 @@ postfix的安装和SMTP原理参考[使用postfix搭建邮件发送服务器](�
 ## 邮件发送REST服务
 发送的邮件暂不支持附件、抄送、回复。  
 ```
-URI: https://dev.imaicloud.com/mail/outbox  
+URI: https://mail.imaicloud.com/outbox  
 method: post  
 Content-Type: application/json  
 ```
@@ -15,7 +15,7 @@ to：收件人邮箱地址。logstash的email插件文档说支持逗号隔开�
 
 例子：
 ```
-$ curl -H 'Content-Type: application/json' -XPOST 'https://dev.imaicloud.com/mail/outbox' -d '{ "from": "webb@imailcloud.com",  "htmlbody": "this is a test body.",  "subject": "test by webb", "to": "javacup00@163.com" }'
+$ curl -H 'Content-Type: application/json' -XPOST 'https://mail.imaicloud.com/outbox' -d '{ "from": "webb@imailcloud.com",  "htmlbody": "this is a test body.",  "subject": "test by webb", "to": "javacup00@163.com" }'
 
 注意：本服务发送的邮件启用了imaicloud.com域的DKIM签名。
 
@@ -25,8 +25,8 @@ NGINX的配置：
 ```
 server {
         listen 443;
-        server_name  dev.imaicloud.com;
-        location /mail/outbox {
+        server_name  mail.imaicloud.com;
+        location /outbox {
               proxy_pass http://10.0.7.107:8080;
         }
 }
