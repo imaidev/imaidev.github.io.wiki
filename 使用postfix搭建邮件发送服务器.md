@@ -32,7 +32,7 @@ DNS中增加MX记录，主机记录是：```@```，值是：```imaicloud.com.```
 #### 安装opendkim、生成公钥/私钥、在DNS中增加DKIM记录
 安装opendkim，执行```yum(或apt-get) install opendkim```。
 创建目录：```/etc/opendkim/keys/imaicloud.com```
-在上述目录下执行```opendkim-genkey -d imaicloud.com -s default ```  就生成了两个文件：defaut.txt中就是DKIM签名的公钥，要以txt记录的形式放到DNS中。而另一个文件是私钥，执行postfix时要告诉它私钥的所在目录。
+在上述目录下执行```opendkim-genkey -d imaicloud.com -s default ```  就生成了两个文件：defaut.txt中就是DKIM签名的公钥，要以txt记录的形式放到DNS中。而另一个文件(default.private)是私钥，执行postfix时要告诉它私钥的位置。
 
 编辑opendkim配置文件，执行```vi /etc/opendkim.conf```。可以看到opendkim创建了一个socket供MTA来通信：```Socket inet:8891@localhost```
 加入两行配置，以便opendkim找到key：
