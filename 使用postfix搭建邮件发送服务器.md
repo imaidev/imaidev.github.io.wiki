@@ -72,7 +72,10 @@ myhostname = mail.imaicloud.com
 mydomain = imaicloud.com
 myorigin = $mydomain
 mydestination = $myhostname, localhost.$mydomain, localhost, $mydomain
+inet_interfaces = all
+mynetworks_style = class
 ```
+如果发送方在另一台机器上，则必须设置两项，默认值不行。
 #### PTR反向域名解析
 这个不是ISP（如万网）负责，而是专线提供商，如联通，提供的服务。
 目前imaicloud.com的反向域名解析没有实现。
