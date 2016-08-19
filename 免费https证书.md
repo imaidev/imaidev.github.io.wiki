@@ -10,12 +10,16 @@ $ sudo yum install certbot
 ### 方式一：通过界面
 执行cetbot：
 ```$ sudo certbot certonly```
-会弹出一个简陋的导航窗口。选择```webroot```，之后输入nginx的web root目录（如``/opt/nginx/html```）。屏幕会提示英文的“恭喜”，以及产生的证书。
+会弹出一个简陋的导航窗口。选择```webroot```，然后输入下列域名：
+```
+imaicloud.com,www.imaicloud.com,dockerui.imaicloud.com,dev.imaicloud.com,ethercalc.imaicloud.com,etcd.imaicloud.com, couchdb.imaicloud.com,uba.imaicloud.com,registry.imaicloud.com,mail.imaicloud.com
+```
+之后输入nginx的web root目录（如``/opt/nginx/html-imaicloud```）。屏幕会提示英文的“恭喜”，以及产生的证书目录：``` /etc/letsencrypt/live/imaicloud.com/fullchain.pem
+```
 ### 方式二：通过命令行
 ```
-$ sudo certbot certonly --webroot -w /opt/nginx/html-imaicloud/ -d imaicloud.com -d www.imaicloud.com -d dockerui.imaicloud.com -d dev.imaicloud.com -d ethercalc.imaicloud.com -d etcd.imaicloud.com -d couchdb.imaicloud.com -d uba.imaicloud.com -d registry.imaicloud.com
+$ sudo certbot certonly --webroot -w /opt/nginx/html-imaicloud/ -d imaicloud.com -d www.imaicloud.com -d dockerui.imaicloud.com -d dev.imaicloud.com -d ethercalc.imaicloud.com -d etcd.imaicloud.com -d couchdb.imaicloud.com -d uba.imaicloud.com -d registry.imaicloud.com -d mail.imaicloud.com
 
-```
 ### certbot干了什么
 certbot会在web server的webroot目录下创建隐藏的目录和文件。如nginx如果安装在/opt目录下，root指定为html，则cetbot会在```/opt/nginx/html```目录下创建```/.well-known/acme-challenge```的网页。let's encrypt的官网会调用这个网页 ，目的是查看certbot所在的webserver是否对于要发放证书的域名有控制权。
 
@@ -25,6 +29,7 @@ ertbot还会在```/etc/letsencrypt/live/```目录下创建目录存放数字证�
 /etc/letsencrypt/live/imaicloud.com/fullchain.pem
 /etc/letsencrypt/live/imaicloud.com/privkey.pem
 ```
+
 ### nginx的https相关配置
 
 配置nginx的配置文件：
