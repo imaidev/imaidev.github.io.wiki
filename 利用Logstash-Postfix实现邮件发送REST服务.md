@@ -16,7 +16,7 @@ to：收件人邮箱地址。logstash的email插件文档说支持逗号隔开�
 例子：
 ```
 $ curl -H 'Content-Type: application/json' -XPOST 'https://mail.imaicloud.com/outbox' -d '{ "from": "webb@imailcloud.com",  "htmlbody": "this is a test body.",  "subject": "test by webb", "to": "javacup00@163.com" }'
-
+```
 注意：本服务发送的邮件启用了imaicloud.com域的DKIM签名。
 
 ## 实现原理
