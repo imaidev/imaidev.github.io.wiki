@@ -36,11 +36,16 @@ DNS中增加MX记录，主机记录是：```@```，值是：```imaicloud.com.```
 
 编辑opendkim配置文件，执行```vi /etc/opendkim.conf```。可以看到opendkim创建了一个socket供MTA来通信：```Socket inet:8891@localhost```
 加入两行配置，以便opendkim找到key：
-
 ```
 KeyTable       /etc/opendkim/KeyTable
 SigningTable   refile:/etc/opendkim/SigningTable
 ```
+将这个配置项去掉注释：
+```
+InternalHosts  refile:/etc/opendkim/TrustedHosts
+```
+然后在```/etc/opendkim/TrustedHosts```文件中增加邮件发送应用所在的主机ip地址。
+
 需要执行下列命令改一下私钥文件的访问权限。opendkim:opendkim是用户和用户组。
 ```
 chown opendkim:opendkim default.private
