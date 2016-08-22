@@ -62,7 +62,11 @@ default._domainkey.imaicloud.com imaicloud.com:default:/etc/opendkim/keys/imaicl
 ```
 *@imaicloud.com default._domainkey.imaicloud.com
 ```
-
+重启opendkim：
+```
+$ systemctl daemon-reload
+$ service opendkim restart
+```
 在DNS中增加DKIM记录，记录值来自```/etc/opendkim/keys/imaicloud.com/default.txt```
 记录类型TXT，主机记录是```default._domainkey```，记录值：
 
