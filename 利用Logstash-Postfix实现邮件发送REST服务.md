@@ -1,7 +1,7 @@
 postfix的安装和SMTP原理参考[使用postfix搭建邮件发送服务器](使用postfix搭建邮件发送服务器)
 
 ## 邮件发送REST服务
-发送的邮件暂不支持附件、抄送、回复。  
+REST服务发送的邮件不支持附件、抄送、回复。
 ```
 URI: https://mail.imaicloud.com/outbox  
 method: post  
@@ -11,7 +11,7 @@ Content-Type: application/json
 from：发送邮箱地址
 htmlbody：邮件正文
 subject：邮件主题
-to：收件人邮箱地址。logstash的email插件文档说支持逗号隔开的多个收件人地址，但实测不行，原因不明。
+to：收件人邮箱地址。支持逗号隔开的多个收件人地址。
 
 例子：
 ```
