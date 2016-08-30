@@ -1,0 +1,41 @@
+## 原理
+设置Github项目的Webhook服务URL，当Github项目每发生一次Push请求时，Logstash就会通过Github插件监听到该请求，针对Push请求，触发自动构建脚本(/gittmp/webhook.sh)，执行代码更新(git pull)、调用项目Docker构建脚本(build.sh)等操作。
+
+## 设置
+选择Github项目，"Settings"-"Webhooks & services"-"Add Webhook"按钮；输入"Payload URL"(Logstash服务URL( http://dev.imaicloud.com/lswebhook ))；"Content type"选择"application/json"选项；保存。
+
+## Dockerfile
+在Github项目根目录下，创建Dockerfile文件，编写docker镜像build命令：
+```
+FROM tomcat7-jre8:latest
+ADD iam /tomcat/webapps/
+```
+
+## Shell脚本
+在Github项目根目录下，创建名称为build.sh的脚本文件，执行Docker镜像构建、容器停止、启动等后续操作：
+```
+#!/bin/bash
+
+CID=$(docker ps | grep "iam" | awk '{print $1}')
+echo $CID
+
+sudo docker build -t iam .
+
+touch /dockerlogs/iam-build.log
+docker build -t iam . | tee /dockerlogs/iam-build.log
+RESULT=$(cat /dockerlogs/iam-build.log | tail -n 1)
+if [["$RESULT" != *Successfully*]];then
+  exit -1
+fi
+
+if [ "$CID" != "" ];then
+  docker stop $CID
+  docker rm $CID
+fi
+
+docker run -d -p 10040:8080 iam
+```
+
+## 触发
+上述操作完成后，github项目就可以实现Docker自动化部署
+在github项目修改一个文件，然后提交，等待2分钟，在Docker服务器上就可以看到自动生成的Docker镜像和运行的Docker容器
