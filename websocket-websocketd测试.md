@@ -81,3 +81,13 @@ location /websocketd/ {
   var ws = new WebSocket('wss://dev.imaicloud.com/websocketd-test.html');
 ```
 count.html改名为websocketd-test.html。```wss://```表示这是一个启用了TLS的websocket服务。同http协议类似，ws://默认走80端口，而wss://走443端口。
+### 用webocketd封装bash命令行
+```
+$ websocketd --port=8086 bash
+```
+这样就是可以通过websocket来与bash命令行交互了。
+找个在线websocket测试工具，如```http://www.blue-zero.com/WebSocket/```
+输入连接```wss://dev.imaicloud.com/websocketd```或```ws://10.0.7.107:8086```
+连接成功后在“发送内容”窗口中输入```pwd```或```ls -l```等命令（别忘记点发送按钮），可以从右边的窗口看到bash命令的执行结果。如果高兴，甚至可以reboot或shutdown系统。
+
+如果把websocketd放在docker容器中执行，则可以放心地让用户执行bash脚本，从而给用户一个linux沙箱。
