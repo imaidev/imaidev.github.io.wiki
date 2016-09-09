@@ -1,0 +1,83 @@
+### 安装[websocketd](https://github.com/joewalnes/websocketd/wiki/Ten-second-tutorial)
+websocketd是一个命令行工具。它可以封装已有的命令行程序，使命令行程序可以通过websocket来访问。[linux版下载地址](https://github.com/joewalnes/websocketd/releases/download/v0.2.12/websocketd-0.2.12-linux_amd64.zip)
+
+解压后获得一个可执行程序websocketd。为了测试websocketd，编辑一个count.sh的脚本：
+```
+#!/bin/bash
+for ((COUNT = 1; COUNT <= 10; COUNT++)); do
+  echo $COUNT
+  sleep 1
+done
+```
+执行这个脚本可以看到：
+```
+$ chmod +x count.sh
+$ ./count.sh
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+```
+用websocketd来启动该脚本：
+```
+$ websocketd --port=8086 ./count.sh
+```
+现在websocket服务器有了。为了测试这个websocket服务，需要创建一个网页count.html:
+```
+<!DOCTYPE html>
+<pre id="log"></pre>
+<script>
+  // helper function: log message to screen
+  function log(msg) {
+    document.getElementById('log').textContent += msg + '\n';
+  }
+
+  // setup websocket with callbacks
+  var ws = new WebSocket('ws://10.0.7.107:8086/');
+  ws.onopen = function() {
+    log('CONNECT');
+  };
+  ws.onclose = function() {
+    log('DISCONNECT');
+  };
+  ws.onmessage = function(event) {
+    log('MESSAGE: ' + event.data);
+  };
+</script>
+```
+用浏览器打开这个count.html就可以看到计数了，即使使用file:// URL打开也可以。
+### 配置websocketd集群
+在增加一个8087端口的websocket服务：
+```
+$ websocketd --port=8087 ./count.sh
+```
+配置nginx集群：
+```
+upstream websocketd {
+    hash $request_uri;
+    server 10.0.7.107:8086;
+    server 10.0.7.107:8087;
+        }
+```
+NGINX的hash指令表示了负载均衡算法是基于URL哈希。当URL中含有业务对象ID时，URL哈希可以根据业务ID将请求转发到固定的上游服务器。这种负载均衡方式很适合无状态的REST服务。
+NGINX的location配置：
+```
+## websocketd 测试
+location /websocketd/ {
+    proxy_pass http://websocketd;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    }
+```
+对于imaicloud.com来说，上述location是配置在dev.imaicloud.com的443端口下。所以count.html的写法应是
+```
+  var ws = new WebSocket('wss://dev.imaicloud.com/websocketd-test.html');
+```
+count.html改名为websocketd-test.html。```wss://```表示这是一个启用了TLS的websocket服务。同http协议类似，ws://默认走80端口，而wss://走443端口。
