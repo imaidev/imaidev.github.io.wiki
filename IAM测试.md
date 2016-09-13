@@ -31,6 +31,7 @@ $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 "https://dev.imaicloud.com/iam/api/v1/tenants/$TENANT_ID/directories"
 ```
 ### 创建目录(directory)
+POST /v1/directoris
 IAM租户注册时默认创建的是管理员目录，管理员目录名是约定的，不能改。
 普通用户最好不用保存在管理员目录下，这就需要手工创建目录。
 ```
@@ -39,13 +40,14 @@ $ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 -d '{ "description":"客户目录",   "type":"cloud",  "status":"enabled",  "name":"customer" }'
 ```
 ### 查询目录下的账号
-GET /v1/tenants/$DIRECTORY_ID/accounts
+GET /v1/directoris/$DIRECTORY_ID/accounts
 ```
 $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx
 $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
-"https://dev.imaicloud.com/iam/api/v1/tenants/customer/accounts"
+"https://dev.imaicloud.com/iam/api/v1/directoris/customer/accounts"
 ```
 ### 创建用户
+POST v1/directories/$DIRECTORY_ID/accounts
 必须通过URL指定创建用户所在的目录。iam_admin是管理员目录，其他的是自定义目录。创建在iam_admin下的用户自动成为管理员。
 ```
 $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx DIRECTORY_ID=customer
@@ -54,4 +56,16 @@ $ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 -d '{ "email":"wbwang@inspur.com",   "password":"123",  "status":"enabled",  "username":"wbwang" }'
 ```
 ### 登录请求
-/v1/tenants/$APPLICATION_ID/loginAttempts
+POST /v1/tenants/$TENANT_ID/loginAttempts
+POST /v1/directories/$DIRECTORY_ID/loginAttempts
+上述两个API的差异在于，前者会遍历租户下的所有目录，直到用户名口令匹配，而后者只检查指定目录下是否有符合的用户名口令
+
+### 查询目录下的用户组
+GET /v1/directories/$DIRECTORY_ID/groups
+### 创建用户组
+POST /v1/directories/$DIRECTORY_ID/groups
+
+### 定制数据维护
+GET /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
+POST /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
+$RESOURCE_TYPE可能是租户tenants、目录directories、组groups、账号accounts
