@@ -9,13 +9,15 @@
 2. 进入apikey管理界面，可查看、禁用、删除、新建apikey
 3. 新建一个apikey，包括apikey-id和apikey-secret，提示用户保存好apikey
 4. 系统保存apikey
+
 后续使用变量$IAM_APIKEY_ID表示apikey id，变量$IAM_APIKEY_SECRET表示apikey secret
-export是linux设置环境变量的命令，[curl]()是常用的
+
+export是linux设置环境变量的命令，[curl](cURL常见用法)是常用的http调试工具。
+
 ### 使用apikey获取租户内码
 ```
 $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx
-$ curl --user $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
--H 'content-type: application/json' \
+$ curl -i --user $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 "https://dev.imaicloud.com/iam/api/v1/tenant/current"
 ```
 因租户内码是多数API都用到的，所以上述请求往往在应用初始化的时候用到。
