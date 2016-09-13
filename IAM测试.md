@@ -74,4 +74,11 @@ GET /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
 POST /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
 
 $RESOURCE_TYPE可能是租户tenants、目录directories、组groups、账号accounts。
-例如：```GET /v1/accounts/$RESOURCE_ID/customData  ```就是获取某账号的定制数据。
+例如，获取某账号的定制数据：
+```
+GET /v1/accounts/$RESOURCE_ID/customData
+
+$ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx RESOURCE_ID=xxxx(账号内码)
+$ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
+"https://dev.imaicloud.com/iam/api/v1/accounts/$RESOURCE_ID/customData"
+```
