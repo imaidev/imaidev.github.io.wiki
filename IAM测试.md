@@ -34,6 +34,7 @@ $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 POST /v1/directoris
 
 IAM租户注册时默认创建的是管理员目录，管理员目录名是约定的，不能改。
+
 普通用户最好不用保存在管理员目录下，这就需要手工创建目录。
 ```
 $ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
@@ -69,7 +70,7 @@ GET /v1/directories/$DIRECTORY_ID/groups
 POST /v1/directories/$DIRECTORY_ID/groups
 
 ### 定制数据维护
-GET /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
+GET /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData  
 POST /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
 
 $RESOURCE_TYPE可能是租户tenants、目录directories、组groups、账号accounts
