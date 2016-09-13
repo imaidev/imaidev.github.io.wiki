@@ -11,7 +11,7 @@ stormpath的官方文档很慢，[这个文档](https://stormpathdoc.github.io/r
 3. 新建一个apikey，包括apikey-id和apikey-secret，提示用户保存好apikey
 4. 系统保存apikey
 
-后续使用变量$IAM_APIKEY_ID表示apikey id，变量$IAM_APIKEY_SECRET表示apikey secret
+后续使用变量$IAM_APIKEY_ID表示apikey id，变量$IAM_APIKEY_SECRET表示apikey secret。
 
 export是linux设置环境变量的命令，[curl](cURL常见用法)是常用的http调试工具。
 
@@ -62,7 +62,7 @@ $ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 POST /v1/tenants/$TENANT_ID/loginAttempts  
 POST /v1/directories/$DIRECTORY_ID/loginAttempts
 
-上述两个API的差异在于，前者会遍历租户下的所有目录，直到用户名口令匹配，而后者只检查指定目录下是否有符合的用户名口令
+上述两个API的差异在于，前者会遍历租户下的所有目录，直到用户名口令匹配，而后者只检查指定目录下是否有符合的用户名口令。
 
 ### 查询目录下的用户组
 GET /v1/directories/$DIRECTORY_ID/groups
@@ -73,4 +73,4 @@ POST /v1/directories/$DIRECTORY_ID/groups
 GET /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData  
 POST /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
 
-$RESOURCE_TYPE可能是租户tenants、目录directories、组groups、账号accounts
+$RESOURCE_TYPE可能是租户tenants、目录directories、组groups、账号accounts。
