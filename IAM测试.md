@@ -74,3 +74,4 @@ GET /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
 POST /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
 
 $RESOURCE_TYPE可能是租户tenants、目录directories、组groups、账号accounts。
+例如：```GET /v1/accounts/$RESOURCE_ID/customData  ```就是获取某账号的定制数据。
