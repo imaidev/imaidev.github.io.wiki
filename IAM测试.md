@@ -1,7 +1,7 @@
 ### 租户注册
 通过租户注册界面，录入邮箱和密码，提交后系统会：
 1. 创建一个租户(tenant)
-2. 创建一个租户下的默认目录(directory)：IAM-Admin
+2. 创建一个租户下的默认管理员目录(directory)：iam_admin
 3. 在IAM-Admin目录下使用界面录入的邮箱和密码创建了一个用户(account)
 
 ### 获取apikey
@@ -14,17 +14,27 @@
 
 export是linux设置环境变量的命令，[curl](cURL常见用法)是常用的http调试工具。
 
-### 使用apikey获取租户内码
+### 使用apikey获取租户内码（测试apikey）
 ```
 $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx
-$ curl -i --user $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
+$ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 "https://dev.imaicloud.com/iam/api/v1/tenant/current"
 ```
-因租户内码是多数API都用到的，所以上述请求往往在应用初始化的时候用到。
-### 创建用户
+因租户内码是多数查询Rest API都用到的，所以上述请求往往在应用初始化的时候用到。
+
+### 创建目录(directory)
+IAM租户注册时默认创建的是管理员目录，管理员目录名是约定的，不能改。
+普通用户最好不用保存在管理员目录下，这就需要手工创建目录。
 ```
-$ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx
-$ curl --user $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
--H 'Content-Type: application/json' -XPOST https://dev.imaicloud.com/iam/api/v1/accounts \
+$ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
+-H 'Content-Type: application/json' -XPOST https://dev.imaicloud.com/iam/api/v1/directoris \
+-d '{ "description":"客户目录",   "type":"cloud",  "status":"enabled",  "name":"customer" }'
+```
+### 创建用户
+必须通过URL指定创建用户所在的目录。iam_admin是管理员目录，其他的是自定义目录。创建在iam_admin下的用户自动成为管理员。
+```
+$ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx DIRECTORY_ID=customer
+$ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
+-H 'Content-Type: application/json' -XPOST https://dev.imaicloud.com/iam/api/v1/directories/$DIRECTORY_ID/accounts \
 -d '{ "email":"wbwang@inspur.com",   "password":"123",  "status":"enabled",  "username":"wbwang" }'
 ```
