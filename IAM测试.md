@@ -60,6 +60,7 @@ $ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 ### 登录请求
 POST /v1/tenants/$TENANT_ID/loginAttempts
 POST /v1/directories/$DIRECTORY_ID/loginAttempts
+
 上述两个API的差异在于，前者会遍历租户下的所有目录，直到用户名口令匹配，而后者只检查指定目录下是否有符合的用户名口令
 
 ### 查询目录下的用户组
