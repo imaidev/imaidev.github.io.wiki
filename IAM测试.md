@@ -1,4 +1,4 @@
-stormpath的官方文档很慢，[这个](https://stormpathdoc.github.io/rest/product-guide/latest/reference.html)勉强参考把。
+stormpath的官方文档很慢，[这个文档](https://stormpathdoc.github.io/rest/product-guide/latest/reference.html)勉强参考吧。
 ### 租户注册
 通过租户注册界面，录入邮箱和密码，提交后系统会：
 1. 创建一个租户(tenant)
@@ -32,6 +32,7 @@ $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 ```
 ### 创建目录(directory)
 POST /v1/directoris
+
 IAM租户注册时默认创建的是管理员目录，管理员目录名是约定的，不能改。
 普通用户最好不用保存在管理员目录下，这就需要手工创建目录。
 ```
@@ -48,6 +49,7 @@ $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 ```
 ### 创建用户
 POST v1/directories/$DIRECTORY_ID/accounts
+
 必须通过URL指定创建用户所在的目录。iam_admin是管理员目录，其他的是自定义目录。创建在iam_admin下的用户自动成为管理员。
 ```
 $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx DIRECTORY_ID=customer
