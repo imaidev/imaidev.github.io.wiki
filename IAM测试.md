@@ -71,4 +71,5 @@ POST /v1/directories/$DIRECTORY_ID/groups
 ### 定制数据维护
 GET /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
 POST /v1/$RESOURCE_TYPE/$RESOURCE_ID/customData
+
 $RESOURCE_TYPE可能是租户tenants、目录directories、组groups、账号accounts
