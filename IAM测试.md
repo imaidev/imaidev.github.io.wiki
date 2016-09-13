@@ -21,7 +21,7 @@ $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx
 $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 "https://dev.imaicloud.com/iam/api/v1/tenant/current"
 ```
-因租户内码是多数查询Rest API都用到的，所以上述请求往往在应用初始化的时候用到。
+IAM的资源都是挂在租户下的，所以往往要先获取租户内码。如下面的“查询取租户下的目录”API就用到了租户内码。
 
 ### 查询租户下的目录
 /v1/tenants/$TENANT_ID/directories
