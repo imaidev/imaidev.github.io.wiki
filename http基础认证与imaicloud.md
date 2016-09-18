@@ -56,5 +56,7 @@ vhosts位于nginx的配置文件目录下。
 在[IAM测试](IAM测试)文章中有API Key如何生成的描述。其基本原理是：
 IAM对ApiKey id和ApiKey secret使用htpasswd算法进行MD5散列，类似：
 ```
-$ htpasswd -cb t.tt $IAM_APIKEY 123456a?
+$ htpasswd -cb t.tt $IAM_APIKEY_ID $IAM_APIKEY_SECRET
 ```
+在IAM的实现中，IAM_APIKEY_ID和IAM_APIKEY_SECRET是两个随机数。
+NGINX的配置见上一章。
