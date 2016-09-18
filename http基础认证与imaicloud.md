@@ -67,3 +67,5 @@ $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 "https://dev.imaicloud.com/iam/api/v1/tenant/current"
 ```
 API调用往往是应用发起，为了保密应使用https。如果不知道应用如何发起https调用参考：[Java HttpClient无证书访问HTTPS请求](Java HttpClient无证书访问HTTPS请求)。
+
+## http基础认证的用途2：docker镜像库认证
