@@ -1,8 +1,8 @@
 ## http基础认证请求
-客户端要发起http基础认证（Basic Authentication），需要在http头中增加一个Authentication域。这个域的计算分三步：
-1. 用户名和口令与冒号隔开，即$user:$passwd，如"wbwang:123456a?"，其中```123456a?```是密码。
-2. 对第一步的输出进行[Base64](https://en.wikipedia.org/wiki/Base64)编码。如"wbwang:123456a?"的BASE64编码是"d2J3YW5nOjEyMzQ1NmE/"
-3. 在第2步输出的前面增加"Basic"和一个空格，如"Basic d2J3YW5nOjEyMzQ1NmE/"
+客户端要发起http基础认证（Basic Authentication），需要在http头中增加一个Authentication域。这个域的计算分三步：  
+ 1. 用户名和口令与冒号隔开，即$user:$passwd，如"wbwang:123456a?"，其中```123456a?```是密码。
+ 2. 对第一步的输出进行[Base64](https://en.wikipedia.org/wiki/Base64)编码。如"wbwang:123456a?"的BASE64编码是"d2J3YW5nOjEyMzQ1NmE/"
+ 3. 在第2步输出的前面增加"Basic"和一个空格，如"Basic d2J3YW5nOjEyMzQ1NmE/"
 
 要进行base64编码可以使用一些在线base64工具或linux命令行，如：
 ```
@@ -50,7 +50,7 @@ nginx的相关配置文件如下：
         }
 ```
 vhosts位于nginx的配置文件目录下。
-在这种配置下，如果用浏览器访问https://couchdb.imaicloud.com，浏览器会弹出一个窗口要求输入用户名口令。如果t.tt中包含了签名生成的密码文件，则在窗口中输入wbwang和123456a?然后提交就可以通过认证。输错了密码则会提示401错误。
+在这种配置下，如果用浏览器访问```https://couchdb.imaicloud.com```，浏览器会弹出一个窗口要求输入用户名口令。如果t.tt中包含了签名生成的密码文件，则在窗口中输入wbwang和123456a?然后提交就可以通过认证。输错了密码则会提示401错误。
 
 ## http基础认证的用途1：API Key认证
 在[IAM测试](IAM测试)文章中有API Key如何生成的描述。其基本原理是：
