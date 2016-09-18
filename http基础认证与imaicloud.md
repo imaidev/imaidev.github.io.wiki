@@ -53,3 +53,8 @@ vhosts位于nginx的配置文件目录下。
 在这种配置下，如果用浏览器访问https://couchdb.imaicloud.com，浏览器会弹出一个窗口要求输入用户名口令。如果t.tt中包含了签名生成的密码文件，则在窗口中输入wbwang和123456a?然后提交就可以通过认证。输错了密码则会提示401错误。
 
 ## http基础认证的用途1：API Key认证
+在[IAM测试](IAM测试)文章中有API Key如何生成的描述。其基本原理是：
+IAM对ApiKey id和ApiKey secret使用htpasswd算法进行MD5散列，类似：
+```
+$ htpasswd -cb t.tt $IAM_APIKEY 123456a?
+```
