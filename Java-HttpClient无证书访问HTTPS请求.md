@@ -1,3 +1,5 @@
+jdk自带的X509Certificate类是证书抽象类，提供访问X.509证书所有属性的标准方式，该证书常用于Internet身份验证，如SSL。
+因此，可以通过重写验证方法，取消检测SSL，来实现无证书发送https请求。
 ###下载引用jar包
 下载httpclient4.5.X版本jar包[官网](http://hc.apache.org/downloads.cgi)
 ```
@@ -35,8 +37,7 @@ import org.apache.http.impl.conn.PoolingHttpClientConnectionManager;
 import org.apache.http.util.EntityUtils;
 ```
 ###创建TrustManager
-X509Certificate是证书抽象类，提供访问X.509证书所有属性的标准方式，该证书用于Internet身份验证，如SSL；
-因此，可以通过重写验证方法，取消检测SSL，来实现无证书发送https请求：
+重写验证方法，取消检测SSL：
 ```
 X509TrustManager xtm = new X509TrustManager() {
     @Override
@@ -55,6 +56,7 @@ X509TrustManager xtm = new X509TrustManager() {
 ###声明SSL上下文
 ```
 try{
+    //获取TLS安全协议上下文
     SSLContext context = SSLContext.getInstance("TLS");
     context.init(null, new TrustManager[]{xtm}, null);
     SSLConnectionSocketFactory scsf = new SSLConnectionSocketFactory(context, NoopHostnameVerifier.INSTANCE);
