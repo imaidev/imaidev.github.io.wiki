@@ -60,3 +60,10 @@ $ htpasswd -cb t.tt $IAM_APIKEY_ID $IAM_APIKEY_SECRET
 ```
 在IAM的实现中，IAM_APIKEY_ID和IAM_APIKEY_SECRET是两个随机数。
 NGINX的配置见上一章。
+API Key的使用方式在[IAM测试](IAM测试)也有描述，即：
+```
+$ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx
+$ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
+"https://dev.imaicloud.com/iam/api/v1/tenant/current"
+```
+API调用往往是应用发起，如果不知道应用如何发起https调用参考：[]
