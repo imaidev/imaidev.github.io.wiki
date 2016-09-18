@@ -1,8 +1,9 @@
 ### 安装[websocketd](https://github.com/joewalnes/websocketd/wiki/Ten-second-tutorial)
 websocketd是一个命令行工具。它可以封装已有的命令行程序，使命令行程序可以通过websocket来访问。[linux版下载地址](https://github.com/joewalnes/websocketd/releases/download/v0.2.12/websocketd-0.2.12-linux_amd64.zip)
 
-解压后获得一个可执行程序websocketd。为了测试websocketd，编辑一个count.sh的脚本：
+解压后获得一个可执行程序websocketd。为了测试websocketd，编辑文件名一个count.sh的脚本：
 ```
+$ cat count.sh
 #!/bin/bash
 for ((COUNT = 1; COUNT <= 10; COUNT++)); do
   echo $COUNT
@@ -28,7 +29,9 @@ $ ./count.sh
 ```
 $ websocketd --port=8086 ./count.sh
 ```
-现在websocket服务器有了。为了测试这个websocket服务，需要创建一个网页count.html:
+现在websocket服务器有了，但websocket链接不能用浏览器直接打开。可以找个通用的在线websocket测试工具，如```http://www.blue-zero.com/WebSocket/```。打开上述测试工具，输入```ws://10.0.7.107:8086```，点“连接”，就可以看到计数了。
+
+也可以建立个专门的网页，用js来访问websocket服务。count.html:
 ```
 <!DOCTYPE html>
 <pre id="log"></pre>
@@ -51,7 +54,7 @@ $ websocketd --port=8086 ./count.sh
   };
 </script>
 ```
-用浏览器打开这个count.html就可以看到计数了，即使使用file:// URL打开也可以。
+用浏览器打开这个count.html就可以看到计数了（即使使用file:// URL打开也可以）。
 ### 配置websocketd集群
 在增加一个8087端口的websocket服务：
 ```
