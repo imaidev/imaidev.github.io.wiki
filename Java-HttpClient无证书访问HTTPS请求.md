@@ -1,4 +1,5 @@
 ###创建TrustManager
+通过重写验证方法，取消检测SSL
 ```
 X509TrustManager xtm = new X509TrustManager() {
     @Override
