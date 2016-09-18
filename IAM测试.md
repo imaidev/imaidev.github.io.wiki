@@ -11,7 +11,7 @@ stormpath的官方文档很慢，[这个文档](https://stormpathdoc.github.io/r
 3. 新建一个apikey，包括apikey-id和apikey-secret，提示用户保存好apikey
 4. 系统保存apikey
 
-后续使用变量$IAM_APIKEY_ID表示apikey id，变量$IAM_APIKEY_SECRET表示apikey secret。
+下文使用变量$IAM_APIKEY_ID表示apikey id，变量$IAM_APIKEY_SECRET表示apikey secret。
 
 export是linux设置环境变量的命令，[curl](cURL常见用法)是常用的http调试工具。
 
