@@ -20,3 +20,33 @@ curl -u "wbwang:123456a?" https://xxxxxxx
 
 ## http基础认证密码文件
 apache http server内置一个htpasswd工具来生成密码文件。使用密码文件而不是直接在服务器上存明文是为了防止密码泄漏。
+htpasswd的安装（apt-get也可换成yum）：
+```
+$ apt-get install apache2-utils
+```
+或
+```
+$ apt-get install httpd
+```
+使用htpasswd生成密码文件：
+```
+$ htpasswd -nb wbwang 123456a?
+wbwang:$apr1$KhCOgv2q$sT7h7YL8tmyE.HSNquk/y/
+```
+或
+```
+$ htpasswd -cb t.tt wbwang 123456a?
+```
+这样就生成了一个密码文件，名字是t.tt
+## 使用nginx实现http基础认证
+nginx的相关配置文件如下：
+```
+        server {
+                listen 443;
+                server_name couchdb.imaicloud.com;
+                auth_basic "Auth";
+                auth_basic_user_file vhosts/t.tt;
+               ....   
+        }
+```
+vhosts位于nginx的配置文件目录下。
