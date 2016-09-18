@@ -38,6 +38,8 @@ wbwang:$apr1$KhCOgv2q$sT7h7YL8tmyE.HSNquk/y/
 $ htpasswd -cb t.tt wbwang 123456a?
 ```
 这样就生成了一个密码文件，名字是t.tt
+如果想用java程序实现密码文件的生成，参考[Java实现htpasswd密钥生成器](Java实现htpasswd密钥生成器)。
+
 ## 使用nginx实现http基础认证
 nginx的相关配置文件如下：
 ```
