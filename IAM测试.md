@@ -21,6 +21,7 @@ $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx
 $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 "https://dev.imaicloud.com/iam/api/v1/tenant/current"
 ```
+-u是--user的简写，表示http基础认证。
 IAM的资源都是挂在租户下的，所以往往要先获取租户内码。如下面的“查询取租户下的目录”API就用到了租户内码。
 
 ### 查询租户下的目录
