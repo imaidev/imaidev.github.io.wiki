@@ -69,3 +69,23 @@ $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 API调用往往是应用发起，为了保密应使用https。如果不知道应用如何发起https调用参考：[Java HttpClient无证书访问HTTPS请求](Java HttpClient无证书访问HTTPS请求)。
 
 ## http基础认证的用途2：docker镜像库认证
+docker官方文档中有利用nginx进行docker镜像库基础认证的[说明](https://docs.docker.com/registry/recipes/nginx/)
+其中nginx的配置文件节选：
+```
+  server {
+    listen 443 ssl;
+    server_name registry.imaicloud.com;
+    location /v2/ {
+      # To add basic authentication to v2 use auth_basic setting.
+      auth_basic "Registry realm";
+      auth_basic_user_file /etc/nginx/conf.d/nginx.htpasswd;
+     ....
+```
+上面的nginx.htpasswd将从IAM中导出。
+实现了docker镜像库基础认证后，必须登录才能push镜像到镜像库，具体的命令行如下：
+```
+docker login -u=wbwang -p=123456a? -e=root@example.ch registry.imaicloud.com
+docker tag ubuntu registry.imaicloud.com/test
+docker push registry.imaicloud.com/test
+docker pull registry.imaicloud.com/test
+```
