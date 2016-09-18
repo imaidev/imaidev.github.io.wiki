@@ -1,6 +1,6 @@
 stormpath的官方文档很慢，[这个文档](https://stormpathdoc.github.io/rest/product-guide/latest/reference.html)勉强参考吧。
 ### 租户注册
-通过租户注册界面，录入邮箱和密码，提交后系统会：
+通过租户注册界面，录入邮箱和密码，提交后系统会：  
 1. 创建一个租户(tenant)  
 2. 创建一个租户下的默认管理员目录(directory)：iam_admin  
 3. 在IAM-Admin目录下使用界面录入的邮箱和密码创建了一个用户(account)  
