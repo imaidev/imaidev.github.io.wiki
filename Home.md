@@ -11,5 +11,5 @@
 * [pyjojo，把bash脚本变成API](pyjojo，把bash脚本变成API)
 * [前端消息共享服务](前端消息共享服务)
 * [利用Logstash实现webhook](利用Logstash实现webhook)
-* [使用postfix搭建邮件发送服务器](使用postfix搭建邮件发送服务器)
+* [IAM测试](IAM测试)
 * [利用Logstash-Postfix实现邮件发送REST服务](利用Logstash-Postfix实现邮件发送REST服务)
