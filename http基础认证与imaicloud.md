@@ -84,7 +84,7 @@ docker官方文档中有利用nginx进行docker镜像库基础认证的[说明](
 上面的nginx.htpasswd将从IAM中导出。
 实现了docker镜像库基础认证后，必须登录才能push镜像到镜像库，具体的命令行如下：
 ```
-docker login -u=wbwang -p=123456a? -e=root@example.ch registry.imaicloud.com
+docker login -u=wbwang -p=123456a? registry.imaicloud.com
 docker tag ubuntu registry.imaicloud.com/test
 docker push registry.imaicloud.com/test
 docker pull registry.imaicloud.com/test
