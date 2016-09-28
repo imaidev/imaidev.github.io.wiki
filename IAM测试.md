@@ -47,7 +47,7 @@ GET /v1/directoris/$DIRECTORY_ID/accounts
 ```
 $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx
 $ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
-"https://dev.imaicloud.com/iam/api/v1/directoris/customer/accounts"
+"https://dev.imaicloud.com/iam/api/v1/directoris/$DIRECTORY/accounts"
 ```
 ### 创建用户
 POST v1/directories/$DIRECTORY_ID/accounts
