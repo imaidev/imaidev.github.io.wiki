@@ -40,7 +40,7 @@ $ curl -H "Authorization: Basic cGxNOHgyMDE2N0VxYW5pQkZvYUswUTpqN1VuMG9YOTQ3akdj
 /v1/tenants/$TENANT_ID/directories
 ```
 $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx TENANT_ID=1gBTncWsp2ObQGgeXAMPLE
-$ curl -i -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
+$ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 "https://dev.imaicloud.com/iam/api/v1/tenants/$TENANT_ID/directories"
 ```
 ### 创建目录(directory)
