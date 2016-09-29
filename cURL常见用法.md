@@ -44,3 +44,17 @@ $ curl -b cookiec.txt http://www.linux.com
 curl -vX PUT http://127.0.0.1:5984/albums/6e1295ed6c29495e54cc05947f18c8af/artwork.jpg?rev=2-2739352689 \
      --data-binary @artwork.jpg -H "Content-Type:image/jpg"
 ```
+
+#### json格式化显示
+安装 jq
+```
+apt-get install jq
+```
+使用jq格式化显示json
+```
+cat tt.json | jq .
+```
+如果curl输出是json，则：
+```
+curl xxxxx   | jq .
+```
