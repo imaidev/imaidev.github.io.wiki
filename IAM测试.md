@@ -21,9 +21,16 @@ $ export IAM_APIKEY_ID=xxxx IAM_APIKEY_SECRET=xxxxx
 $ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
 "https://dev.imaicloud.com/iam/api/v1/tenants/current"
 ```
+输出是个json串，可以用jq工具输出格式化json(安装命令是apt-get install jq)，即：
+```
+$ curl -u $IAM_APIKEY_ID:$IAM_APIKEY_SECRET \
+"https://dev.imaicloud.com/iam/api/v1/tenants/current" | jq .
+```
 -u是--user的简写，表示http基础认证。
-IAM的资源都是挂在租户下的，所以往往要先获取租户内码。如下面的“查询取租户下的目录”API就用到了租户内码。
-
+IAM的资源都是挂在租户下的，所以往往要先获取租户内码。通过上面的API可以得到租户内码，然后可以把租户内码设置为环境变量，以便后续的测试：
+```
+$ export TENANT_ID="XXX"
+```
 ### 查询租户下的目录
 /v1/tenants/$TENANT_ID/directories
 ```
