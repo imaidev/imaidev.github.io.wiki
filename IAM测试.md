@@ -31,6 +31,11 @@ IAM的资源都是挂在租户下的，所以往往要先获取租户内码。�
 ```
 $ export TENANT_ID="XXX"
 ```
+还有一种用curl -H参数表示http基础认证的方式，与-u参数执行结果是一样的，如：
+```
+$ curl -H "Authorization: Basic cGxNOHgyMDE2N0VxYW5pQkZvYUswUTpqN1VuMG9YOTQ3akdjNzZCRXRRa2NyZlduNHZCdTV1bWZRRUovc0NwZ0RB" "https://dev.imaicloud.com/iam/api/v1/tenants/current"
+```
+
 ### 查询租户下的目录
 /v1/tenants/$TENANT_ID/directories
 ```
