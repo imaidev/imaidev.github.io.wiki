@@ -7,7 +7,7 @@ imaicloud.com使用let's encrypt提供的[免费https证书](免费https证书)�
 以下假定组件服务已经部署好，通过浏览器可以访问服务服务，但界面、用户（租户）等还没有集成到imaicloud.com。
 
 ## 界面集成
-imaicloud.com的首页位于[https://github.com/imaidev/imaidev.github.io]。首页文件是index.md，页眉文件是_includes/header.html。
+imaicloud.com的首页位于[https://github.com/imaidev/imaidev.github.io](https://github.com/imaidev/imaidev.github.io)。首页文件是index.md，页眉文件是_includes/header.html。
 ##### 入口菜单
 新接入的组件服务要通过修改首页文件，把服务入口链接放到首页。例如：
 ```
