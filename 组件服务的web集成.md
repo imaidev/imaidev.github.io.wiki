@@ -27,3 +27,6 @@ imaicloud.com的页眉文件是_includes/header.html，如果接入的组件服�
 ```
 还需要将imaicloud页眉的其他关键链接加入组件服务的页眉中，如回到首页、文档中心等。
 
+## 用户集成
+imaicloud.com的用户认证使用的技术中心开发的IAM组件，IAM组件前端库位于https://github.com/imaidev/iam-web。
+
