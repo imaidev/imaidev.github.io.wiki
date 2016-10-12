@@ -27,6 +27,13 @@ imaicloud.com的页眉文件是_includes/header.html，如果接入的组件服�
 ```
 还需要将imaicloud页眉的其他关键链接加入组件服务的页眉中，如回到首页、文档中心等。
 
-## 用户集成
-imaicloud.com的用户认证使用的技术中心开发的IAM组件，IAM组件前端库位于https://github.com/imaidev/iam-web。
+## 用户上下文
+imaicloud.com的用户认证使用的技术中心开发的IAM组件，IAM组件前端库位于(github.com/imaidev/iam-web)。
+
+用户登录后，IAM在cookie中写入了下列用户上下文信息：
+- imaicloud_expires = 过期时间（自1970年的毫秒数）
+- imaicloud_payload = 载荷，是[base64url](http://tools.ietf.org/html/rfc4648#section-5)编码的字符串
+- imaicloud_md5 = 数字签名，22个字符的md5结果
+- imaicloud_role = 角色，如果多个则用"|"隔开。按说，角色应放在payload中，放在外面为了便于nginx解析
+
 
