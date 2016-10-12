@@ -34,6 +34,13 @@ imaicloud.com的用户认证使用的技术中心开发的IAM组件，IAM组件�
 - imaicloud_expires = 过期时间（自1970年的毫秒数）
 - imaicloud_payload = 载荷，是[base64url](http://tools.ietf.org/html/rfc4648#section-5)编码的字符串
 - imaicloud_md5 = 数字签名，22个字符的md5结果
-- imaicloud_role = 角色，如果多个则用"|"隔开。按说，角色应放在payload中，放在外面为了便于nginx解析
+- imaicloud_role = 角色，如果多个则用"|"隔开
+
+其中imaicloud_payload是JWT格式的token，base64解码后的例子：
+```
+{"aud":"www.imaicloud.com","iss":"iam.inspur.com","exp":1476252401365,"iat":1476250601365,"id":"zJ0cvSPpSpKz_I0KsKk3nw","uname":"wbwang@inspur.com","uid":"wbwang@inspur.com","tnt":"EduZl3x0QzOzcVhmwUq2JA","group":""}
+```
+imaicloud_expires、imaicloud_md5、imaicloud_role这三个键值对只是为了方便Nginx解析用户信息，与imaicloud_payload中的信息重复。
+无论js还是后台程序都可以从imaicloud_payload中获取用户上下文信息。
 
 
