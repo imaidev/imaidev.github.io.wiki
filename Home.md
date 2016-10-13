@@ -2,7 +2,6 @@
 * [http基础认证与imaicloud](http基础认证与imaicloud)
 * [cURL常见用法](cURL常见用法)
 * [免费https证书](免费https证书)
-* [域名与路径](域名与路径)
 * [平台容器的启动脚本](平台容器的启动脚本)
 * [用户与角色](用户与角色)
 * [使用NGINX的secure_link模块实现token验证](使用NGINX的secure_link模块实现token验证)
