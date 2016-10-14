@@ -103,7 +103,7 @@ CONTAINER ID        IMAGE               COMMAND             CREATED             
 ### 负载均衡
 swarm的内部负载均衡器自动将请求分发给服务的某个活动容器。会话粘性怎么实现？
 
-[官方文档](https://github.com/docker/docker/blob/master/docs/swarm/networking.md)
+[官方文档](https://github.com/docker/docker/blob/master/docs/swarm/networking.md)  
 1.在已有网络上创建服务：
 ```
 docker service create --name my-busybox \
