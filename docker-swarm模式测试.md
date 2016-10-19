@@ -217,3 +217,19 @@ docker service ls
 ekx7q2z7iu3b  hello-world_web    0/1       dockercloud/hello-world@sha256:fe79a2cfbd17eefc344fb8419420808df95a1e22d93b
 ```
 docker镜像id使用了full content hash格式的标记。
+
+## 准生产系统部署
+swarm管理节点是10.0.7.107。在该机上执行```docker swarm join-token worker```命令查看token：
+```
+$ docker swarm join-token worker
+To add a worker to this swarm, run the following command:
+    docker swarm join \
+    --token SWMTKN-1-5s9jx9u3akihomfuc2gqolynbypifmgj4bpcbmceaymr73feuy-84prmwo9rj9dp8iegakgx33f6 \
+    10.0.7.107:2377
+```
+用```docker -v```查看7.107的docker版本是1.12.0。  
+在7.107,7.105,9.105,7.108共4节点执行```yum update```升级系统。然后再用```docker -v```查看版本，发现版本升级为1.12.2。
+发现7.107机器的docker版本是1.11.1-cs1，执行```yum install docker-engine```升级docker版本。安装失败，发现之前安装不是标准docker，而是dockercloud-agent。执行命令```yum erase dockercloud-agent```卸载。重新执行```yum install docker-engine```安装docker引擎。再执行```docker -v```查看版本，发现是1.12.2。
+
+
+
