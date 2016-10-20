@@ -1,5 +1,17 @@
 letsencrypt.org可以发放免费的https证书。。
 
+### nginx的配置
+如果要为```service.imaicloud.com、imaicloud.com和www.imaicloud.com```申请https证书，则nginx首先要配置：
+```
+server {
+    listen 80;
+    server_name service.imaicloud.com imaicloud.com www.imaicloud.com;
+    root /opt/nginx/html-imaicloud/;
+    location ~ /.well-known/acme-challenge/ {
+        allow all;
+    }
+}
+```
 ### 安装代理
 
 需要在web server上安装一个代理，letsencrypt官方推荐[cetbot](https://certbot.eff.org/)。这里用nginx作为web server。
@@ -14,12 +26,15 @@ $ sudo yum install certbot
 ```
 imaicloud.com,www.imaicloud.com,dockerui.imaicloud.com,dev.imaicloud.com,ethercalc.imaicloud.com,etcd.imaicloud.com, couchdb.imaicloud.com,uba.imaicloud.com,registry.imaicloud.com,mail.imaicloud.com
 ```
-之后输入nginx的web root目录（如``/opt/nginx/html-imaicloud```）。屏幕会提示英文的“恭喜”，以及产生的证书目录：``` /etc/letsencrypt/live/imaicloud.com/fullchain.pem
+之后输入nginx的web root目录（如``/opt/nginx/html-imaicloud```）。屏幕会提示英文的“恭喜”，以及产生的证书目录：
+```
+/etc/letsencrypt/live/imaicloud.com/fullchain.pem
 ```
 ### 方式二：通过命令行
 ```
-$ sudo certbot certonly --webroot -w /opt/nginx/html-imaicloud/ -d imaicloud.com -d www.imaicloud.com -d dockerui.imaicloud.com -d dev.imaicloud.com -d ethercalc.imaicloud.com -d etcd.imaicloud.com -d couchdb.imaicloud.com -d uba.imaicloud.com -d registry.imaicloud.com -d mail.imaicloud.com
-
+$ sudo certbot certonly --webroot -w /opt/nginx/html-imaicloud/ -d imaicloud.com -d www.imaicloud.com -d dockerui.imaicloud.com -d dev.imaicloud.com -d ethercalc.imaicloud.com -d etcd.imaicloud.com -d couchdb.imaicloud.com -d uba.imaicloud.com -d registry.imaicloud.com -d mail.imaicloud.com -d service.imaicloud.com
+```
+系统会弹出一个窗口让你确认。
 ### certbot干了什么
 certbot会在web server的webroot目录下创建隐藏的目录和文件。如nginx如果安装在/opt目录下，root指定为html，则cetbot会在```/opt/nginx/html```目录下创建```/.well-known/acme-challenge```的网页。let's encrypt的官网会调用这个网页 ，目的是查看certbot所在的webserver是否对于要发放证书的域名有控制权。
 
@@ -31,8 +46,7 @@ ertbot还会在```/etc/letsencrypt/live/```目录下创建目录存放数字证�
 ```
 
 ### nginx的https相关配置
-
-配置nginx的配置文件：
+之前配置的80端口，现在配置443端口，nginx的配置文件：
 
 ```
 server {
