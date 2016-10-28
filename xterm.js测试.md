@@ -17,4 +17,8 @@ npm start
 ```
 docker run -p 3000:3000 threatresponse/xterm.js
 ```
+以docker service方式运行：
+```
+docker service create --name xtermjs --network webb-network  threatresponse/xterm.js
+```
 用浏览器访问同样的地址就可以了。
