@@ -6,4 +6,5 @@
 * [使用NGINX的secure_link模块实现token验证](使用NGINX的secure_link模块实现token验证)
 * [docker swarm模式测试](docker swarm模式测试)
 * [容器云服务](容器云服务)
+* [容器云服务API](容器云服务API)
 * [组件服务的web集成](组件服务的web集成)
