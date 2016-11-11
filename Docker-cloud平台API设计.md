@@ -6,9 +6,9 @@ POST /api/app/{tenant}/services/ -d 'JSON字符串'
 提交数据（JSON）：
 * Name:自定义service名称，后端会加前缀-租户id，最终生成的service名称为"<租户id>__<自定义service名称>"
 * TaskTemplate：
-* * ContainerSpec：
-* * *Image：选择service的镜像
-***Mounts：卷信息
+* + ContainerSpec：
+ - Image：选择service的镜像
+ - Mounts：卷信息
 ****Target:容器路径
 ****Source：宿主主机卷
 ****Env：环境变量，list，["env1=v1","env2=v2"...]
