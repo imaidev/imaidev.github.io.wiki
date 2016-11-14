@@ -22,7 +22,7 @@ curl -H 'Content-type:application/json' \
 ```
 GET /api/app/{tenant}/services
 ```
-列出租户所有service
+列出租户所有service \n
 测试：
 ```
 curl -H 'Content-type:application/json' \ 
