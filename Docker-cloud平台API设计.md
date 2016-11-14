@@ -1,7 +1,7 @@
 ##1、Service
-###创建service
+###Create service
 ```
-POST /api/app/{tenant}/services/ -d 'JSON字符串'
+POST /api/app/{tenant}/services -d 'JSON字符串'
 ```
 提交数据（JSON）：
 * Name:自定义service名称，后端会加前缀-租户id，最终生成的service名称为"<租户id>__<自定义service名称>"
@@ -18,4 +18,71 @@ curl -H 'Content-type:application/json' \
 -X POST http://dev.imaicloud.com/dc/api/app/ukqkrj-nspxdh/services/create 
 -d '{"Name":"service-tomcat__8080","TaskTemplate":{"ContainerSpec":{"Image":"tomcat"}}}'
 ```
+###List service
+```
+GET /api/app/{tenant}/services
+```
+列出租户所有service
+测试：
+```
+curl -H 'Content-type:application/json' \ 
+-b 'itoken=<iam itoken>' 
+-X GET http://dev.imaicloud.com/dc/api/app/ukqkrj-nspxdh/services
+```
+
+###Inspect service
+```
+GET /api/app/{tenant}/services/{service_id}
+```
+查看指定service
+测试：
+```
+curl -H 'Content-type:application/json' \ 
+-b 'itoken=<iam itoken>' 
+-X GET http://dev.imaicloud.com/dc/api/app/ukqkrj-nspxdh/services/21opqnqg8ss5cp9bqq17pyzt1
+```
+
+###Update a service
+```
+PUT /api/app/{tenant}/services/${service_id}
+```
+更新指定service
+测试：
+```
+curl -H 'Content-type:application/json' \ 
+-b 'itoken=<iam itoken>' 
+-X PUT http://dev.imaicloud.com/dc/api/app/ukqkrj-nspxdh/services/21opqnqg8ss5cp9bqq17pyzt1
+```
+
+###Delete a service
+```
+DELETE /api/app/{tenant}/services/${service_id}
+```
+删除指定service
+测试：
+```
+curl -H 'Content-type:application/json' \ 
+-b 'itoken=<iam itoken>' 
+-X DELETE http://dev.imaicloud.com/dc/api/app/ukqkrj-nspxdh/services/21opqnqg8ss5cp9bqq17pyzt1
+```
+
+###List all containers
+```
+GET /api/app/{tenant}/services/${service_id}/containers
+```
+列出指定租户下指定service的所有container
+
+
+###Start a service
+```
+POST /api/app/{tenant}/services/{service_id}/start
+```
+通过查询出service下的所有container，然后循环启动container来实现service的启动，前提是service不能自动重启
+
+###Stop a service
+```
+POST /api/app/{tenant}/services/{service_id}/stop
+```
+停止service，原理同start
+
 
