@@ -34,7 +34,7 @@ curl -H 'Content-type:application/json' \
 ```
 GET /api/app/{tenant}/services/{service_id}
 ```
-查看指定service
+查看指定service  
 测试：
 ```
 curl -H 'Content-type:application/json' \ 
@@ -46,7 +46,7 @@ curl -H 'Content-type:application/json' \
 ```
 PUT /api/app/{tenant}/services/${service_id}?version=<service-version> -d '更新数据JSON'
 ```
-更新指定service
+更新指定service  
 提交数据JSON：
 * 同Create a service
 查询参数：
@@ -63,7 +63,7 @@ curl -H 'Content-type:application/json' \
 ```
 DELETE /api/app/{tenant}/services/${service_id}
 ```
-删除指定service
+删除指定service  
 测试：
 ```
 curl -H 'Content-type:application/json' \ 
