@@ -9,9 +9,8 @@ POST /api/app/{tenant}/services/ -d 'JSON字符串'
 * + ContainerSpec：
  - Image：选择service的镜像
  - + Mounts：卷信息
-   - Target:容器路径
-   - Source：宿主主机卷
-   - Env：环境变量，list，["env1=v1","env2=v2"...]
+   - Target:容器路径 - Source：宿主主机卷
+ - Env：环境变量，list，["env1=v1","env2=v2"...]
 
 测试：
 ```
