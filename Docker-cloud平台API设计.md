@@ -44,14 +44,19 @@ curl -H 'Content-type:application/json' \
 
 ###Update a service
 ```
-PUT /api/app/{tenant}/services/${service_id}
+PUT /api/app/{tenant}/services/${service_id}?version=<service-version> -d '更新数据JSON'
 ```
 更新指定service
+提交数据JSON：
+* 同Create a service
+查询参数：
+* version：指定service的版本号
 测试：
 ```
 curl -H 'Content-type:application/json' \ 
 -b 'itoken=<iam itoken>' 
--X PUT http://dev.imaicloud.com/dc/api/app/ukqkrj-nspxdh/services/21opqnqg8ss5cp9bqq17pyzt1
+-X PUT http://dev.imaicloud.com/dc/api/app/ukqkrj-nspxdh/services/21opqnqg8ss5cp9bqq17pyzt1?version=191
+-d '{"Name":"service-tomcat__8080","TaskTemplate":{"ContainerSpec":{"Image":"tomcat"}}}'
 ```
 
 ###Delete a service
