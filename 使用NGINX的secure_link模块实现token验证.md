@@ -4,7 +4,7 @@
  2. Nginx(反向代理)在转发用户请求前，检验cookie中的token是否有效，有效的才转发到应用(SP)
  3. 各应用(SP)从token中提取用户信息
 
-这种方式的好处：各应用不需要检验token的有效性，直接读取token中信息，容易实现应用的无状态化。这种方式的前提，所有应用处于同一个主域里，否则无法共享cookie。
+这种方式的好处：各应用不需要检验token的有效性，直接读取token中信息，容易实现应用的无状态化。这种方式的前提，所有应用处于同一个主域里，否则无法共享cookie。  
 Nginx和认证中心需要共享一个密码串(下文中的secret)，为了安全有时还需要定期更新密码串。
 
 ## 一个token的例子
@@ -33,7 +33,7 @@ Cookie:imaicloud_expires=1479695957832; imaicloud_payload=eyJhdWQiOiJ3d3cuaW1haW
 
 ## token的构成
 token一般由三部分构成：时间戳(expires)、载荷(payload)、签名(md5)。有时为了实现授权，再增加角色(role)作为第4部分。  
-角色也可以放在载荷中，但如果需要nginx控制权限，则需要放在载荷外面。因为载荷往往是base64编码的json串，Nginx难以解析它。
+角色也可以放在载荷中，但如果需要nginx控制权限，则需要放在载荷外面。因为载荷往往是base64编码的json串，Nginx难以解析它。  
 Nginx的secure_link扩展模块支持上述算法，所以可以用来检验token的有效性。
 
 ### imaicloud的token标准
@@ -43,7 +43,7 @@ Nginx的secure_link扩展模块支持上述算法，所以可以用来检验toke
 - imaicloud_role = 角色，如果多个则用"|"隔开。按说，角色应放在payload中，放在外面为了便于nginx解析
 
 ## 签名算法
-伪代码：$md5=MD5($expires$payload$role $secret)
+伪代码：$md5=MD5($expires$payload$role $secret)  
 注意$secret前面有个空格，算法格式需要与nginx的配置相一致。
 ### NGINX的配置文件写法
 ```
