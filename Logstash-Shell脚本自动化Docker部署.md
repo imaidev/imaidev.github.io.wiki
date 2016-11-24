@@ -7,8 +7,10 @@
 ## Dockerfile
 在Github项目根目录下，创建Dockerfile文件，编写docker镜像build命令：
 ```
-FROM tomcat7-jre8:latest
-ADD iam /tomcat/webapps/
+FROM tomcat:latest
+RUN yum install wget unzip -y
+RUN wget http://disk.imaicloud.com/remote.php/webdav/iam/iam.war --http-user=kevin --http-password=kevin -O iam.war
+RUN unzip iam.war -d /usr/local/tomcat/webapps/iam/
 ```
 
 ## Shell脚本
@@ -33,7 +35,8 @@ if [ "$CID" != "" ];then
   docker rm $CID
 fi
 
-docker run -d -p 10040:8080 iam
+#挂载jdbc.properties文件，动态配置数据源
+docker run -d -p 10040:8080 iam -v /var/owncloud/data/kevin/files/iam/jdbc.properties:/usr/local/tomcat/webapps/iam/WEB-INF/classes/jdbc.properties -v /var/owncloud/data/kevin/files/iam/datasource.xml:/usr/local/tomcat/webapps/iam/WEB-INF/spring/datasource.xml
 ```
 
 ## 触发
