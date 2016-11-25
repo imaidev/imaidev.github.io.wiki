@@ -29,6 +29,67 @@ Dockerfile定义好后一般不用改。可以到github.com/imaidev/iam-web库�
 ## 设置
 选择Github项目，"Settings"-"Webhooks & services"-"Add Webhook"按钮；输入"Payload URL"(Logstash服务URL( http://dev.imaicloud.com/lswebhook ))；"Content type"选择"application/json"选项；保存。
 
+## logstash监听服务
+监听来自github webhook的事件，经logstash过滤后，调用自动构建脚本webhook.sh，并使用github项目url和名称作为参数
+服务启动命令：
+```
+cd /opt/logstash/bin
+./logstash  -f ../conf/github.conf
+```
+配置文件github.conf:
+```
+input{
+    github{
+        port=>9700
+        codec=>"json"
+    }
+}
+filter{
+    json{source=>"message"}
+    sleep{time=>"120"}
+}
+output{
+    exec{command=>"/bin/sh /gittmp/webhook.sh %{repository[url]} %{repository[name]}"}
+}
+```
+
+## 自动构建脚本
+根据传递过来的github项目名称，进入指定目录，git pull远程项目，然后执行项目目录下的build脚本进行docker构建
+```
+#!/bin/sh
+
+logfile="/gittmp/webhook_sh.log"
+if [ ! -f "$logfile" ]; then
+ touch "$logfile"
+fi
+cd /gittmp
+echo ">>> 传入参数: $1 $2" >> $logfile
+echo $1
+echo $2
+echo '>>> 进入github代码目录' >> $logfile
+
+project=$(ls $2)
+echo $project
+
+if [ ! -d "$2" ]; then
+else
+        echo "已存在" >> $logfile
+        rm -rf $2
+fi
+mkdir $2
+cd $2
+git init >> $logfile
+pwd >> $logfile
+
+echo '>>> 拉取github代码：git pull $1'  >> $logfile
+result=$(git pull $1)
+echo $result >> $logfile
+
+echo '>>> 执行docker构建脚本' >> $logfile
+chmod +x build.sh
+source ./build.sh
+```
+
 ## Dockerfile
 在Github项目根目录下，创建Dockerfile文件，编写docker镜像build命令：
 ```
