@@ -5,6 +5,7 @@
  2. 编制Docker镜像定义文件(github.com/imaidev/iam-web)  
  3. webhook触发imaicloud的docker构建、部署脚本  
  4. 用浏览器测试新部署的IAM(dev.imaicloud.com/iam/)  
+
 ### 1.war包的上传
 imaicloud网盘的地址是[disk.imaicloud.com](disk.imaicloud.com)。目前网盘用户还没有和imaicloud的用户实现单点登录，所以需要自己登录(用户名口令：kevin/kevin)。iam.war放到iam目录下。在linux下iam目录的绝对路径是/var/owncloud/data/kevin/files/iam（容器卷会用到这个绝对路径）。  
 iam.war的同一目录下可以定义jdbc.properties和datasource.xml，这两个文件会覆盖war中的同名文件。
