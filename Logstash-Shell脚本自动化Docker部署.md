@@ -11,7 +11,8 @@ imaicloud网盘的地址是[disk.imaicloud.com](http://disk.imaicloud.com)。目
 iam.war的同一目录下可以定义jdbc.properties和datasource.xml，这两个文件会覆盖war中的同名文件。
 
 ### 2.编制Dockerfile
-Dockerfile定义好后一般不用改。需要为iam-web库设置webhook，以便触发imaicloud的docker build。  
+Dockerfile定义好后一般不用改。可以到github.com/imaidev/iam-web库的根目录下查看Dockerfile的内容，其中有从网盘上复制iam.war的命令。  
+需要为iam-web库设置webhook，以便触发imaicloud的docker build。  
 选择Github项目，"Settings"-"Webhooks & services"-"Add Webhook"按钮；输入"Payload URL"(Logstash服务URL( http://dev.imaicloud.com/lswebhook ))；"Content type"选择"application/json"选项；保存。  
 对iam-web库下任意文件做个修改，以便触发webhook。
 ### 3.构建与部署
