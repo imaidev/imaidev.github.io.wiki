@@ -15,7 +15,7 @@ Dockerfile定义好后一般不用改。需要为iam-web库设置webhook，以�
 选择Github项目，"Settings"-"Webhooks & services"-"Add Webhook"按钮；输入"Payload URL"(Logstash服务URL( http://dev.imaicloud.com/lswebhook ))；"Content type"选择"application/json"选项；保存。  
 对iam-web库下任意文件做个修改，以便触发webhook。
 ### 3.构建与部署
-构建脚本会把iam-web库git clone到构建目录下，然后执行```docker build -t iam . ```。iam是生成的docker镜像id，最后的点(.)代表当前目录。构建日志放在网盘的log目录下。  
+构建脚本会把iam-web库git clone到构建目录下，然后执行```docker build -t iam . ```。iam是生成的docker镜像id，最后的点(.)代表当前目录。构建日志放在网盘的logs目录下。  
 部署脚本会利用```docker run```命令加载iam镜像，并利用10040端口提供http服务。imaicloud的nginx将```10.0.7.107:10040/iam/```反向代理到```dev.imaicloud.com/iam```。
 ### 4.测试IAM
 通过浏览器访问```dev.imaicloud.com/iam```测试新部署的iam应用。  
