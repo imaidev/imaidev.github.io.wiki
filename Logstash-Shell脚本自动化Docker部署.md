@@ -8,13 +8,13 @@
 在Github项目根目录下，创建Dockerfile文件，编写docker镜像build命令：
 ```
 FROM tomcat:latest
-RUN yum install wget unzip -y
 RUN wget http://10.0.7.107:8082/remote.php/webdav/iam/iam.war?downloadStartSecret=eikkzlsf9jgd2i0wn4iiicnmi --http-user=kevin --http-password=kevin -O iam.war
 RUN unzip iam.war -d /usr/local/tomcat/webapps/iam/
 ```
 
 ## Shell脚本
-在Github项目根目录下，创建名称为build.sh的脚本文件，执行Docker镜像构建、容器停止、启动等后续操作：
+在Github项目根目录下，创建名称为build.sh的脚本文件，执行Docker镜像构建、容器停止、启动等后续操作
+docker 容器启动时，可以通过指定挂载卷(-v host_path:container_path)使用宿主主机文件(目录、卷)在容器启动时覆盖容器文件(目录、卷)，例如：指定数据源配置文件jdbc.properties覆盖容器应用内的数据源配置文件：
 ```
 #!/bin/bash
 
