@@ -30,7 +30,7 @@ Dockerfile定义好后一般不用改。可以到github.com/imaidev/iam-web库�
 选择Github项目，"Settings"-"Webhooks & services"-"Add Webhook"按钮；输入"Payload URL"(Logstash服务URL( http://dev.imaicloud.com/lswebhook ))；"Content type"选择"application/json"选项；保存。
 
 ## logstash监听服务
-监听来自github webhook的事件，经logstash过滤后，调用自动构建脚本webhook.sh，并使用github项目url和名称作为参数
+监听来自github webhook的事件，经logstash过滤后，调用自动构建脚本webhook.sh，并使用github项目url和名称作为参数;
 服务启动命令：
 ```
 cd /opt/logstash/bin
