@@ -1,3 +1,26 @@
+# 用户手册部分
+### 概述
+描述如何将IAM应用部署到imaicloud的容器环境中。
+ 1.应IAM的war包上传到网盘(disk.imaicloud.com)
+ 2.编制Docker镜像定义文件(github.com/imaidev/iam-web)
+ 3.webhook触发imaicloud的docker构建、部署脚本
+ 4.用浏览器测试新部署的IAM(dev.imaicloud.com/iam/)
+### 1.war包的上传
+imaicloud网盘的地址是[disk.imaicloud.com](disk.imaicloud.com)。目前网盘用户还没有和imaicloud的用户实现单点登录，所以需要自己登录(用户名口令：kevin/kevin)。iam.war放到iam目录下。在linux下iam目录的绝对路径是/var/owncloud/data/kevin/files/iam（容器卷会用到这个绝对路径）。
+iam.war的同一目录下可以定义jdbc.properties和datasource.xml，这两个文件会覆盖war中的同名文件。
+
+### 2.编制Dockerfile
+Dockerfile定义好后一般不用改。需要为iam-web库设置webhook，以便触发imaicloud的docker build。
+选择Github项目，"Settings"-"Webhooks & services"-"Add Webhook"按钮；输入"Payload URL"(Logstash服务URL( http://dev.imaicloud.com/lswebhook ))；"Content type"选择"application/json"选项；保存。
+对iam-web库下任意文件做个修改，以便触发webhook。
+### 3.构建与部署
+构建脚本会把iam-web库git clone到构建目录下，然后执行```docker build -t iam . ```。iam是生成的docker镜像id，最后的点(.)代表当前目录。构建日志放在网盘的log目录下。
+部署脚本会利用```docker run```命令加载iam镜像，并利用10040端口提供http服务。imaicloud的nginx将```10.0.7.107:10040/iam/```反向代理到```dev.imaicloud.com/iam```。
+### 4.测试IAM
+通过浏览器访问```dev.imaicloud.com/iam```测试新部署的iam应用。
+如果要访问iam的mysql数据库或其他调试工作，可以用浏览器访问地址``` kevin.xtermjs.imaicloud.com```。xterm.js运行在同一虚拟机的另一个容器中。
+
+# 管理员手册部分
 ## 原理
 设置Github项目的Webhook服务URL，当Github项目每发生一次Push请求时，Logstash就会通过Github插件监听到该请求，针对Push请求，触发自动构建脚本(/gittmp/webhook.sh)，执行代码更新(git pull)、调用项目Docker构建脚本(build.sh)等操作。
 
