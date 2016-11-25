@@ -1,6 +1,6 @@
 # 用户手册部分
 ### 概述
-描述如何将IAM应用部署到imaicloud的容器环境中。
+描述如何将IAM应用部署到imaicloud的容器环境中。  
  1.应IAM的war包上传到网盘(disk.imaicloud.com)
  2.编制Docker镜像定义文件(github.com/imaidev/iam-web)
  3.webhook触发imaicloud的docker构建、部署脚本
