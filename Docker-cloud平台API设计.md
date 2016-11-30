@@ -109,31 +109,32 @@ curl -H 'Content-type:application/json' \
 
 ###Inspect a container
 ```
-GET /api/app/{tenant}/containers/{container-id}
+GET /api/app/{tenant}/containers/{container-id}?node-id={node-id}
 ```
 查询指定container
+查询参数：node-id: docker节点id
 
 ###Start a container
 ```
-POST /api/app/{tenant}/containers/{container-id}/start
+POST /api/app/{tenant}/containers/{container-id}/start?node-id={node-id}
 ```
 启动container
 
 ###Stop a container
 ```
-POST /api/app/{tenant}/containers/{container-id}/stop
+POST /api/app/{tenant}/containers/{container-id}/stop?node-id={node-id}
 ```
 停止container
 
 ###Remove a container
 ```
-DELETE /api/app/{tenant}/containers/{container-id}
+DELETE /api/app/{tenant}/containers/{container-id}?node-id={node-id}
 ```
 删除container
 
 ###Container log
 ```
-GET /api/app/{tenant}/container/{container_id}/logs
+GET /api/app/{tenant}/container/{container_id}/logs?node-id={node-id}
 ```
 查询container的启动log  
 查询参数：
