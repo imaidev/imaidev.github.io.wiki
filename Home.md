@@ -8,3 +8,4 @@
 * [容器云服务](容器云服务)
 * [Docker cloud平台API设计](Docker cloud平台API设计)
 * [组件服务的web集成](组件服务的web集成)
+* [Logstash Shell脚本自动化Docker部署](Logstash Shell脚本自动化Docker部署)
