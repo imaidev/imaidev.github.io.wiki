@@ -1,0 +1,69 @@
+### 安装nginx
+在ubuntu16(xenial)上测试。使用apt-get安装nginx，需要首先设置nginx安装源（xenial是ubuntu16的版本号）。安装nginx后用命令查看nginx的几个关键安装路径。
+```
+# wget http://nginx.org/keys/nginx_signing.key
+# apt-key add nginx_signing.key
+# echo 'deb http://nginx.org/packages/ubuntu/ xenial nginx' >> /etc/apt/sources.list
+# echo 'deb-src http://nginx.org/packages/ubuntu/ xenial nginx' >> /etc/apt/sources.list
+# apt-get update
+# apt-get install nginx -y
+# whereis nginx
+nginx: /usr/sbin/nginx /usr/lib/nginx /etc/nginx /usr/share/nginx /usr/share/man/man8/nginx.8.gz
+```
+nginx配置文件位于/etc/nginx目录；网页位于/usr/share/nginx目录。需要注意的是，如果没有设置apt源为nginx.org（应使用的ubuntu源），则安装后nginx配置文件内容可能与本文略有不同。  
+### 配置nginx启用WebDav支持
+按说nginx安装后默认加载ngx_http_dav_module模块的，需要增加--with-http_dav_module参数后重新编译的。但实测安装后自动启用了WebDav模块，所以直接修改配置文件即可。
+在/etc/nginx/nginx.conf中添加下面内容（也可在/etc/nginx/conf.d/default.conf中添加）：
+```
+    location / {
+        root   /usr/share/nginx/html;
+        index  index.html index.htm;
+        #开启文件列表功能
+        autoindex on;
+
+## webdav by webb
+    client_body_temp_path /var/nginx/temp;
+    dav_methods PUT DELETE MKCOL COPY MOVE;
+    create_full_put_path  on;
+    dav_access    group:rw  all:r;
+    }
+```
+需要自己建/var/nginx/temp这个目录，或设置为已存在的目录。NGINX支持的WebDav协议并不完整，仅支持PUT DELETE MKCOL COPY MOVE这些http方法，但很多情况下够用了。
+修改配置文件后需要重新加载：
+```
+# nginx -t
+# nginx -s reload
+```
+有时nginx重新加载时提示PID被锁住，需要执行service nginx restart重启nginx进程。  
+### 简单测试WebDav
+```
+# curl localhost
+(屏幕会显示/usr/share/nginx/html/index.html中内容)
+# cp /usr/share/nginx/html/index.html  /usr/share/nginx/html/index2.html
+(将首页复制一份，以便测试。如果愿意可以修改一下index2.html的内容)
+# curl localhost/index2.html
+(显示新建的index2.thml的内容)
+# curl -X DELETE localhost/index2.html
+# curl localhost/index2.html
+(这时显示404错误，表明index2.html已经被上一个curl命令删除了)
+```
+到这时就表明WebDav已经启用成功了。因为一般的http协议是不能删除网页的。
+###其他WebDav方法测试
+####文件改名
+```
+# curl -X MOVE --header 'Destination:http://localhost/index2.html' 'http://localhost/index.html'
+# curl localhost/index2.html
+(可以看到index2.html又有了。实测发现不能省略http://)
+```
+####创建目录
+```
+# curl -X MKCOL 'http://localhost/webdav/'
+(webdav后面的斜线必须要)
+```
+####上传文件
+```
+# curl -T '/etc/hosts' 'http://localhost/'
+# curl localhost/hosts
+(可以看到hosts文件的内容)
+```
+由于开启了nginx的文件列表功能，也可以直接在浏览器上查看http://localhost/或http://localhost/webdav/。最后的斜线要有。
