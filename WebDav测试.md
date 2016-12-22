@@ -67,3 +67,9 @@ nginx配置文件位于/etc/nginx目录；网页位于/usr/share/nginx目录。�
 (可以看到hosts文件的内容)
 ```
 由于开启了nginx的文件列表功能，也可以直接在浏览器上查看http://localhost/或http://localhost/webdav/。最后的斜线要有。
+
+### imaicloud对于WebDav的支持
+webdav.imaicloud.com已开启WebDav支持。如使用下面的命令测试创建目录：
+```
+curl -X MKCOL 'http://webdav.imaicloud.com/webb/'
+```
