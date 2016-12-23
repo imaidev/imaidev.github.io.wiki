@@ -49,7 +49,7 @@ nginx配置文件位于/etc/nginx目录；网页位于/usr/share/nginx目录。�
 ```
 到这时就表明WebDav已经启用成功了。因为一般的http协议是不能删除网页的。
 ###其他WebDav方法测试
-####文件改名
+####文件移动(文件改名)
 ```
 # curl -X MOVE --header 'Destination:http://localhost/index2.html' 'http://localhost/index.html'
 # curl localhost/index2.html
@@ -73,3 +73,40 @@ webdav.imaicloud.com已开启WebDav支持。如使用下面的命令测试创建
 ```
 curl -X MKCOL 'http://webdav.imaicloud.com/webb/'
 ```
+实际测试中碰到了CORS跨域问题。因为原来设置CORS时没有考虑到MKCOL、DELETE等WebDav方法。修改了nginx配置文件，如：
+```
+ if ($request_method = 'OPTIONS') {
+     add_header 'Access-Control-Allow-Origin' '*';
+     add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS,DELETE, PUT, COPY, MOVE,MKCOL';
+```
+
+### AJAX测试
+创建了一个html网页，利用ajax测试webdav功能：
+```
+<html>
+<head>
+<script type="text/javascript">
+function loadXMLDoc() {
+  var xmlhttp;
+  xmlhttp=new XMLHttpRequest();
+  xmlhttp.onreadystatechange=function() {
+  if (xmlhttp.readyState==4 && xmlhttp.status==200) {
+    document.getElementById("myDiv").innerHTML=xmlhttp.responseText;
+    }
+  }
+  xmlhttp.open("MKCOL","http://localhost/webb/",true);
+  xmlhttp.send();
+}
+</script>
+</head>
+<body>
+
+<h2>AJAX</h2>
+<button type="button" onclick="loadXMLDoc()">请求数据</button>
+<div id="myDiv"></div>
+
+</body>
+</html>
+
+```
+除了MKCOL外，上述网页还可以测试DELETE方法。
