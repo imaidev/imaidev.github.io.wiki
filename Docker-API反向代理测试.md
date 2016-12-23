@@ -8,6 +8,7 @@ API version 1.23（ 如Get https://127.0.0.1:2375/v1.23/containers/json）
 ```
 service docker stop
 vi /usr/lib/systemd/system/docker.service
+(ubuntu16: vi /lib/systemd/system/docker.service)
 ```  
 确保一下内容加入这个文件。这个设置为了让linux在重启后自动执行服务。  
 ```
