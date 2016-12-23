@@ -26,12 +26,7 @@ docker -H tcp://10.0.7.105:2375 ps
 ```  
 （执行结果略）
 从结果可以看到docker ps访问的7.105机器上的docker环境，而不是本机的。
-如果执行以下命令会看到报错：  
-```
-docker --tls=true -H tcp://10.0.7.105:2375 ps
-An error occurred trying to connect: Get https://10.10.56.2:2375/v1.23/containers/json: http: server gave HTTP response to HTTPS client
-```
-从以上报错可以知道docker的命令行实际上是通过json格式的Rest API访问的远程机器上的docker守护进程。 
+
 ### 设置nginx以便反向代理2375端口
 关于nginx的下载和安装可以参考[这里](https://github.com/wbwangk/wbwangk.github.io/blob/master/_posts/2016-08-01-Nginx%E5%AE%89%E8%A3%85echo%E6%8F%92%E4%BB%B6.md)。
 Docker API走的TCP协议而不是http协议。而nginx默认安装的模块不会代理TCP协议。需要额外安装stream模块。所以要执行：
