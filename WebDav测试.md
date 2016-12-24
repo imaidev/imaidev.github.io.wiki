@@ -110,3 +110,20 @@ function loadXMLDoc() {
 
 ```
 除了MKCOL外，上述网页还可以测试DELETE方法。
+下面一段代码是使用jquery的MOVE方法：
+```
+	var moveBtn = document.getElementById("moveBtn");
+	moveBtn.onclick = function(){
+	    $.ajax({
+	    	beforeSend: function(req){
+    		req.setRequestHeader('Destination',"http://192.168.1.141/index2.html");
+	    	url: "http://192.168.1.141/index.html",              //请求地址
+	        type: "MOVE",                       //请求方式
+	        success: function (response, xml) {
+	            // 此处放成功后执行的代码     },
+	        fail: function (status) {
+	            // 此处放失败后执行的代码    }
+		})
+	}
+```
+
