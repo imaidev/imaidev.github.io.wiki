@@ -1,26 +1,23 @@
 [github官方API文档地址](https://developer.github.com/v3/repos/contents/)，下面基本就是根据官方文档做的测试。  
-### 取README
+参照官方文档```:owner```表示github用户(例如wbwangk)，```:repo```表示库(例如wbwangk.github.io)，```:path```表示库内路径。  
+调用github API需要认证，可参考[这个文档](https://developer.github.com/v3/#authentication)，在本文中采用三种认证方法中最简单的基础认证，即：  
 ```
-GET /repos/:owner/:repo/readme
+$ curl -u "username:$passwd" https://api.github.com
 ```
-测试：
-```
-$ curl -i https://api.github.com/repos/wbwangk/wbwangk.github.io/readme
-```
-返回一堆json格式的响应，Content-Type是application/json。  
-wbwangk是github用户id(:owner)，wbwangk.github.io是库名(:repo)。从响应看，各个请求实际返回的是文档：```https://github.com/wbwangk/wbwangk.github.io/blob/master/README.md```  
+username只开发者登录github的用户id，密码即登录gihub的密码。
 ### 取内容
+取开源库的内容不需要认证。
 ```
 GET /repos/:owner/:repo/contents/:path
 ```
-首先到这个[地址](https://github.com/wbwangk/wbwangk.github.io)取看一下库中内容。然后测试：
+可以先到这个[地址](https://github.com/wbwangk/wbwangk.github.io)取看一下库中内容。然后再测试：
 ```
 $ curl -i https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.md
 ```
 :path可以是文件或目录，上面的:path是```/test.md```。
 curl加上-i参数可以看到http请求头的内容。可以看到响应默认Content-Type是application/json。  
 ### 定制媒体类型(media types)
-支持两种定制媒体类型：
+github API支持两种定制媒体类型：
 ```
 application/vnd.github.VERSION.raw
 application/vnd.github.VERSION.html
@@ -50,21 +47,31 @@ $ curl -i -H "Accept: application/vnd.github.VERSION.html" https://api.github.co
 </article></div>
 ```
 ### 创建文件
+创建文件就需要认证了，需要在curl命令上增加-u参数。
 ```
 PUT /repos/:owner/:repo/contents/:path
 ```
 ```
-$ curl -X PUT https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.json \
+$ curl -u "wbwangk:$passwd" -X PUT https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt \
             -d '{"message": "my commit message", "committer": {"name": "wbwangk",  "email": "javacup00@163.com"  }, "content": "bXkgbmV3IGZpbGUgY29udGVudHM="}'
 ```
 
-## 更新文件
+### 更新文件
 基本上与创建文件的API相同，只是输入的json串中多了一个"sha"对象，为要更新的文件哈希值。这个sha可以通过“取内容”的API返回。
 ```
 PUT /repos/:owner/:repo/contents/:path
 ```
 ```
-$ curl -X PUT 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.md' \
+$ curl -u "wbwangk:$passwd" -X PUT 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
      -d '{"message": "my commit message2",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, \
   "content": "bXkgdXBkYXRlZCBmaWxlIGNvbnRlbnRz", "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
+```
+### 删除文件
+```
+DELETE /repos/:owner/:repo/contents/:path
+```
+```
+$ curl  -u "wbwangk:$passwd" -X DELETE 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
+     -d '{"message": "my commit message3",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, \
+  "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
 ```
