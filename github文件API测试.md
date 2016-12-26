@@ -49,3 +49,22 @@ $ curl -i -H "Accept: application/vnd.github.VERSION.html" https://api.github.co
 <a href="qq.com">href test</a></p>
 </article></div>
 ```
+### 创建文件
+```
+PUT /repos/:owner/:repo/contents/:path
+```
+```
+$ curl -X PUT https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.json \
+            -d '{"message": "my commit message", "committer": {"name": "wbwangk",  "email": "javacup00@163.com"  }, "content": "bXkgbmV3IGZpbGUgY29udGVudHM="}'
+```
+
+## 更新文件
+基本上与创建文件的API相同，只是输入的json串中多了一个"sha"对象，为要更新的文件哈希值。这个sha可以通过“取内容”的API返回。
+```
+PUT /repos/:owner/:repo/contents/:path
+```
+```
+$ curl -X PUT 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.md' \
+     -d '{"message": "my commit message2",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, \
+  "content": "bXkgdXBkYXRlZCBmaWxlIGNvbnRlbnRz", "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
+```
