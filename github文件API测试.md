@@ -15,7 +15,7 @@ GET /repos/:owner/:repo/contents/:path
 $ curl -i https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.md
 ```
 :path可以是文件或目录，上面的:path是```/test.md```。
-curl加上-i参数可以看到http请求头的内容。可以看到响应默认Content-Type是application/json。  
+curl加上-i参数可以看到http请求头的内容。可以看到响应默认Content-Type是application/json。返回值中的sha在后面的更新或删除文件时会用到。
 ### 定制媒体类型(media types)
 github API支持两种定制媒体类型：
 ```
