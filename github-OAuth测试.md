@@ -32,3 +32,6 @@ access_token=e72e16c7e42f292c6912e7710c838347ae178b4a&scope=user%2Cgist&token_ty
 $ curl -H "Authorization: token OAUTH-TOKEN" https://api.github.com
 $ curl https://api.github.com/?access_token=OAUTH-TOKEN
 ```
+### imaicloud.com中的github OAuth授权
+在imaicloud的实现，github OAuth授权由IAM模块负责。IAM负责向github注册client_id，获得临时code，用code换取github访问令牌等。
+imaicloud的一些应用，如contentedit，需要在网页上通过js访问github API。因此，需要IAM提供一个endpoint，可以通过cookie中IAM令牌换取相应的github访问令牌。
