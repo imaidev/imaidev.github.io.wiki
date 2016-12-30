@@ -3,8 +3,9 @@
 调用github API需要认证，可参考[这个文档](https://developer.github.com/v3/#authentication)，在本文中采用三种认证方法中最简单的基础认证，即：  
 ```
 $ curl -u "username:$passwd" https://api.github.com
+$ curl -H "Authentication:Basic $BASE64(username:$passwd)" https://api.github.com
 ```
-username只开发者登录github的用户id，密码即登录gihub的密码。
+username只开发者登录github的用户id，密码即登录gihub的密码。$BASE64()是个伪代码，只把括号里面的内容进行base64编码([参考](https://github.com/imaidev/imaidev.github.io/wiki/http%E5%9F%BA%E7%A1%80%E8%AE%A4%E8%AF%81%E4%B8%8Eimaicloud))。
 ### 取内容
 取开源库的内容不需要认证。
 ```
