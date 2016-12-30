@@ -10,7 +10,7 @@ echo -n "wbwang:123456a?" | base64
 ```
 使用cURL发起http基础认证请求：
 ```
-curl -H "Authentication:Basic d2J3YW5nOjEyMzQ1NmE/" https://xxxxxxx
+curl -H "Authorization:Basic d2J3YW5nOjEyMzQ1NmE/" https://xxxxxxx
 ```
 cURL还支持--user(简写-u)参数来简化base64计算过程，如：
 ```
