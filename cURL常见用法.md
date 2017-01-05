@@ -93,3 +93,4 @@ cat tt.json | jq .
 ```
 curl xxxxx   | jq .
 ```
+与jq类似软件还有jshon。
