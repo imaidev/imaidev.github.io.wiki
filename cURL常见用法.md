@@ -35,7 +35,7 @@ $ curl -b cookiec.txt http://www.linux.com
 
 直接在命令行上模拟cookie的写法：
 ```
- curl -vX PUT http://127.0.0.1:5984/mydatabase \
+curl -vX PUT http://127.0.0.1:5984/mydatabase \
        --cookie AuthSession=YW5uYTo1Nzg2MzU4RTqigPm9-aUOs2Q7qaBZcTRvvOUCHg 
 ```
 #### 上传文件
@@ -44,7 +44,42 @@ $ curl -b cookiec.txt http://www.linux.com
 curl -vX PUT http://127.0.0.1:5984/albums/6e1295ed6c29495e54cc05947f18c8af/artwork.jpg?rev=2-2739352689 \
      --data-binary @artwork.jpg -H "Content-Type:image/jpg"
 ```
+#### -T 上传文件
+使用curl -T参数上传文件：
+```
+curl -T '/etc/hosts' 'http://webdav.imaicloud.com/webb3/'
+```
+使用justniffer监控enp0s3网卡：
+```
+justniffer -i enp0s3 -r
+```
+可以看到curl -T参数发送的实际http请求如下：
+```
+PUT /webb3/hosts HTTP/1.1
+Host: webdav.imaicloud.com
+User-Agent: curl/7.47.0
+Accept: */*
+Content-Length: 235
+Expect: 100-continue
 
+HTTP/1.1 100 Continue
+
+
+127.0.0.1       block2  block2
+127.0.0.1       localhost
+
+HTTP/1.1 201 Created
+Server: nginx/1.9.8
+Date: Thu, 05 Jan 2017 07:54:42 GMT
+Content-Length: 0
+Location: http://webdav.imaicloud.com/webb3/hosts
+Connection: keep-alive
+```
+其中/etc/hosts文件的内容是：
+```
+127.0.0.1       block2  block2
+127.0.0.1       localhost
+```
 #### json格式化显示
 安装 jq
 ```
