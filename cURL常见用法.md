@@ -5,9 +5,11 @@ cURL是一个常用的linux命令行工具，它可以模仿浏览器发送各�
 #### HTTP命令(-X)
 ```$ curl -X DELETE http://某域名.com/某资源id ``` 表示删除某个资源
 #### HTTP表单数据(-d)
+普通表单：
 ```
 $ curl -X POST http://某域名.com -d 'field1=value1&field2=value2'
 ```
+AJAX+json格式：
 ```
 $ curl -X POST http://127.0.0.1:5984/demo \
             -d '{"company": "Example, Inc."}'
