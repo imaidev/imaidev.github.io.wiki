@@ -111,4 +111,15 @@ $ ./websocketd --port=8086 bash
 输入连接```wss://dev.imaicloud.com/websocketd```或```ws://10.0.7.107:8086```
 连接成功后在“发送内容”窗口中输入```pwd```或```ls -l```等命令（别忘记点发送按钮），可以从右边的窗口看到bash命令的执行结果。如果高兴，甚至可以reboot或shutdown系统。
 
-如果把websocketd放在docker容器中执行，则可以放心地让用户执行bash脚本，从而给用户一个linux沙箱。
+如果把websocketd放在docker容器中执行，则可以放心地让用户执行bash脚本，从而给用户一个linux沙箱。z
+
+#### 用websocketd封装pyresttest(自动测试)
+```
+$ ./websocketd --port=8087  resttest.py http://webdav.imaicloud.com /home/webb/PyRestTest/webdav.yaml
+$ wscat -c ws://192.168.1.142:8087
+```
+#### 用websocketd封装docker build
+```
+$ ./websocketd --port=8087 docker  build -t docker-whale /opt/docker-build/.
+$ wscat -c ws://192.168.1.142:8087
+```
