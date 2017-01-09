@@ -54,6 +54,25 @@ $ ./websocketd --port=8086 ./count.sh
 </script>
 ```
 用浏览器打开这个count.html就可以看到计数了（即使使用file:// URL打开也可以）。
+#### 使用wscat调试websocket
+wscat是个nods.js实现的websocket调试工具。安装：
+```
+npm install -g wscat
+```
+ubuntu下运行```wscat --help```提示```/usr/bin/env: ‘node’: No such file or directory```。
+原来在ubuntu下node.js叫nodejs而不是node。建立一个node符号连接：
+```
+ln -s /usr/bin/nodejs /usr/bin/node
+```
+使用wscat：
+```
+$ wscat -c ws://10.0.7.107:8086 
+connected (press CTRL+C to quit)
+< 1
+< 2
+< 3
+（略）
+```
 ### 配置websocketd集群
 在增加一个8087端口的websocket服务：
 ```
