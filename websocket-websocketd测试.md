@@ -3,7 +3,6 @@ websocketd是一个命令行工具。它可以封装已有的命令行程序，�
 
 解压后获得一个可执行程序websocketd。为了测试websocketd，编辑文件名一个count.sh的脚本：
 ```
-$ cat count.sh
 #!/bin/bash
 for ((COUNT = 1; COUNT <= 10; COUNT++)); do
   echo $COUNT
@@ -27,7 +26,7 @@ $ ./count.sh
 ```
 用websocketd来启动该脚本：
 ```
-$ websocketd --port=8086 ./count.sh
+$ ./websocketd --port=8086 ./count.sh
 ```
 现在websocket服务器有了，但websocket链接不能用浏览器直接打开。可以找个通用的在线websocket测试工具，如```http://www.blue-zero.com/WebSocket/```。打开上述测试工具，输入```ws://10.0.7.107:8086```，点“连接”，就可以看到计数了。
 
@@ -58,7 +57,7 @@ $ websocketd --port=8086 ./count.sh
 ### 配置websocketd集群
 在增加一个8087端口的websocket服务：
 ```
-$ websocketd --port=8087 ./count.sh
+$ ./websocketd --port=8087 ./count.sh
 ```
 配置nginx集群：
 ```
@@ -86,7 +85,7 @@ location /websocketd/ {
 count.html改名为websocketd-test.html。```wss://```表示这是一个启用了TLS的websocket服务。同http协议类似，ws://默认走80端口，而wss://走443端口。
 ### 用webocketd封装bash命令行
 ```
-$ websocketd --port=8086 bash
+$ ./websocketd --port=8086 bash
 ```
 这样就是可以通过websocket来与bash命令行交互了。
 找个在线websocket测试工具，如```http://www.blue-zero.com/WebSocket/```
