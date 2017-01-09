@@ -28,9 +28,15 @@ $ ./count.sh
 ```
 $ ./websocketd --port=8086 ./count.sh
 ```
-现在websocket服务器有了，但websocket链接不能用浏览器直接打开。可以找个通用的在线websocket测试工具，如```http://www.blue-zero.com/WebSocket/```。打开上述测试工具，输入```ws://10.0.7.107:8086```，点“连接”，就可以看到计数了。
+websocketd有内建的调试网页，但启动的时候需要加上 --devconsole参数：
+```
+$ ./websocketd --port=8086 --devconsole ./count.sh 
+```
+这时直接用浏览器访问地址```http://10.0.7.107:8086```就可以调出内建的调试网页。而网页内的js会连接到地址```ws://10.0.7.107:8086```，点击“对号”按钮就可以看到服务器上的计数了。
+#### 自建网页测试websocketd
+也可以找个通用的在线websocket测试工具，如```http://www.blue-zero.com/WebSocket/```。打开上述测试工具，输入```ws://10.0.7.107:8086```，点“连接”，就可以看到计数了。
 
-也可以建立个专门的网页，用js来访问websocket服务。count.html:
+还可以自己建个测试网页，用js来访问websocket服务。count.html:
 ```
 <!DOCTYPE html>
 <pre id="log"></pre>
