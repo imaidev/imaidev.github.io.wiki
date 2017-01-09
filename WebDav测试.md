@@ -1,5 +1,5 @@
 ### 安装nginx
-在ubuntu16(xenial)上测试。使用apt-get安装nginx，需要首先设置nginx安装源（xenial是ubuntu16的版本号）。安装nginx后用命令查看nginx的几个关键安装路径。
+在ubuntu16(xenial)上测试。使用apt-get安装nginx，需要首先设置nginx安装源（xenial是ubuntu16的版本号）。安装nginx后用命令查看nginx的几个关键安装路径([参考nginx官方安装导引](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/))。
 ```
 # wget http://nginx.org/keys/nginx_signing.key
 # apt-key add nginx_signing.key
