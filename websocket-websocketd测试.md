@@ -1,3 +1,4 @@
+[参考](https://github.com/joewalnes/websocketd/wiki/Ten-minute-tutorial)  
 ### 安装[websocketd](https://github.com/joewalnes/websocketd/wiki/Ten-second-tutorial)
 websocketd是一个命令行工具。它可以封装已有的命令行程序，使命令行程序可以通过websocket来访问。[linux版下载地址](https://github.com/joewalnes/websocketd/releases/download/v0.2.12/websocketd-0.2.12-linux_amd64.zip)
 
