@@ -1,4 +1,4 @@
-__(使用虚机block2（ubuntu/xenial），启动命令vagrant up share2，ip：192.168.1.142或127.0.0.1)__  
+*(使用虚机block2（ubuntu/xenial），启动命令vagrant up share2，ip：192.168.1.142或127.0.0.1)*  
 [pyresttest](https://github.com/svanoort/pyresttes)是一个用python实现的API自动化测试工具。使用YMAL/JSON格式的配置文件驱动，不用写代码。
 ### 安装pyresttest
 ```
