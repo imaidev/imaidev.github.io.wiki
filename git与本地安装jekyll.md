@@ -4,7 +4,8 @@ $ cd /opt/webb3
 $ echo "# wang2" >> README.md
 $ git init   
 Initialized empty Git repository in /opt/webb3/.git/
-```执行后会在当前目录下创建```.git```目录。
+```
+执行后会在当前目录下创建```.git```目录。
 ```
 $ git add README.md  
 $ git commit -m "first commit"
