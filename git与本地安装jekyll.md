@@ -1,13 +1,20 @@
 ### 利用git客户端创建github项目
 ```
+$ cd /opt/webb3
 $ echo "# wang2" >> README.md
 $ git init   
-Initialized empty Git repository in /opt/webb3/.git/    （执行后会在当前目录下创建.git目录）
-$ git add README.md   （如果不执行add会提示Untracked files: README.md）
+Initialized empty Git repository in /opt/webb3/.git/
+```执行后会在当前目录下创建```.git```目录。
+```
+$ git add README.md  
 $ git commit -m "first commit"
 [master (root-commit) 4f1d51e] first commit by webb
  1 file changed, 1 insertion(+)
  create mode 100644 README.md
+```
+如果不执行```git add```会提示```Untracked files: README.md```。
+git commit只是把文件提交到本地库，如果要提交到远程需要执行git push：
+```
 $ git remote add origin https://github.com/wbwangk/wang2.git
 $ git push -u origin master
 Username for 'https://github.com': wbwangk
@@ -21,6 +28,28 @@ Branch master set up to track remote branch master from origin.
 ```
 上述命令成功后可以到github.com/wbwangk/wang2下去查看这个新建的库。
 
+### 利用github-pages插件创建一个jekyll库
+首先利用git客户端创建一个叫wang3新库
+```
+$ git init wang3
+Initialized empty Git repository in /opt/wang3/.git/
+$ cd wang3
+$ git checkout -b gh-pages
+Switched to a new branch 'gh-pages'
+```
+创建一个名为```Gemfile```的文件:
+```
+source 'https://rubygems.org'
+gem 'github-pages', group: :jekyll_plugins
+```
+安装Jekyll和GitHub-Pages的gem依赖包:
+```
+$ bundle install
+Fetching gem metadata from https://rubygems.org/............
+Fetching version metadata from https://rubygems.org/...
+Fetching dependency metadata from https://rubygems.org/..
+Resolving dependencies...
+```
 ### https://github.com/iron-io/docs项目的本地部署
 这个项目的[README.md](https://github.com/iron-io/docs)中有安装说明。下面在ubuntu16下安装(share3)：
 ```
