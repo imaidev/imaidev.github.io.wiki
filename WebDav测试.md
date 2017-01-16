@@ -59,7 +59,7 @@ nginx配置文件位于/etc/nginx目录；网页位于/usr/share/nginx目录。�
 ```
 # curl -X MOVE --header 'Destination:http://localhost/index2.html' 'http://localhost/index.html'
 # curl localhost/index2.html
-(可以看到index2.html又有了。实测发现不能省略http://)
+可以看到index2.html又有了。实测MOVE方法的返回值是204，可能与nginx的webdav模块的实现有关。
 ```
 ####创建目录
 ```
