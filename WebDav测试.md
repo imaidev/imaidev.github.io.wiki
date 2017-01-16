@@ -16,7 +16,7 @@ nginx配置文件位于/etc/nginx目录；网页位于/usr/share/nginx目录。�
 在/etc/nginx/nginx.conf中添加下面内容（也可在/etc/nginx/conf.d/default.conf中添加）：
 ```
     location / {
-        root   /usr/share/nginx/html;
+        root   html-webdav;
         index  index.html index.htm;
         #开启文件列表功能
         autoindex on;
@@ -47,7 +47,13 @@ nginx配置文件位于/etc/nginx目录；网页位于/usr/share/nginx目录。�
 # curl localhost/index2.html
 (这时显示404错误，表明index2.html已经被上一个curl命令删除了)
 ```
-到这时就表明WebDav已经启用成功了。因为一般的http协议是不能删除网页的。
+到这时就表明WebDav已经启用成功了。因为一般的http协议是不能删除网页的。  
+如果nginx提示```403 Forbidden```说明nginx进程对于```html-webdav```目录没有写权限。增加写权限的命令：
+```
+# chmod 777 html-webdav
+```
+```html-webdav```目录的权限应为```drwxrwxrwx```。设定之前的权限是```drwxr-xr-x```。
+
 ###其他WebDav方法测试
 ####文件移动(文件改名)
 ```
