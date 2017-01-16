@@ -308,3 +308,57 @@ compare: {header: 'content-type', expected: 'application/json'}
 ### json-server与httpbin.org
 如果测试pyresttest需要一个REST模拟服务器。可以自己部署[json-server](https://github.com/typicode/json-server)或直接使用云服务[httpbin.org](http://httpbin.org/)。
 
+## webdav.imaicloud.com测试
+先参照[WebDav测试](WebDav测试)。
+创建名为webdav.yaml的配置文件：
+```
+---
+- config:
+    - testset: "webdav.imaicloud.com tests"
+
+- test:
+    - name: "Basic GET"
+    - url: "/"
+
+- test:
+    - name: "create a directory"
+    - url: "/pyresttest/"
+    - method: "MKCOL"
+    - expected_status: [200,201]
+
+- test:
+    - name: "upload a file"
+    - url: "/pyresttest/uploadfile.txt"
+    - method: "PUT"
+    - body: "first line\nsecond line"
+
+- test:
+    - name: "get uploadfile.txt"
+    - url: "/pyresttest/uploadfile.txt"
+
+- test:
+    - name: "change name to uploadfile2.txt"
+    - url: "/pyresttest/uploadfile.txt"
+    - method: "MOVE"
+    - headers: {"Destination": "/pyresttest/uploadfile2.txt"}
+    - expected_status: [204]
+
+- test:
+    - name: "get uploadfile2.txt"
+    - url: "/pyresttest/uploadfile2.txt"
+
+- test:
+    - name: "delete uploadfile2.txt"
+    - url: "/pyresttest/uploadfile2.txt"
+    - method: "DELETE"
+
+- test:
+    - name: "delete directory pyresttest"
+    - url: "/pyresttest/"
+    - method: "DELETE"
+```
+执行：
+```
+$ pyresttest http://webdav.imaicloud.com webdav.yaml
+Test Group Default SUCCEEDED: : 8/8 Tests Passed!
+```
