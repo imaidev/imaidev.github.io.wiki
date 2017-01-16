@@ -80,6 +80,14 @@ connected (press CTRL+C to quit)
 < 3
 （略）
 ```
+### 以容器方式运行websocketd
+```
+$ docker pull thoom/pyresttest
+$ docker run --rm -v $PWD:/tests thoom/pyresttest https://api.github.com examples/github_api_smoketest.yaml
+```
+docker镜像的源码地址: [thoom/pyresttest-docker]( https://github.com/thoom/pyresttest-docker)。  
+[Dockerfile](https://hub.docker.com/r/thoom/pyresttest/~/dockerfile/)  
+
 ### 配置websocketd集群
 在增加一个8087端口的websocket服务：
 ```
