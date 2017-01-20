@@ -52,7 +52,7 @@ $ curl localhost/index2.html
 ```
 $ chmod 777 html-webdav
 ```
-```html-webdav```目录的权限应为```drwxrwxrwx```。设定之前的权限是```drwxr-xr-x```   
+html-webdav目录的权限应为drwxrwxrwx。设定之前的权限是drwxr-xr-x。
 
 ### 其他WebDav方法测试  
 
