@@ -54,8 +54,9 @@ nginx配置文件位于/etc/nginx目录；网页位于/usr/share/nginx目录。�
 ```
 ```html-webdav```目录的权限应为```drwxrwxrwx```。设定之前的权限是```drwxr-xr-x```。
 
-###其他WebDav方法测试
-####文件移动(文件改名)
+### 其他WebDav方法测试
+
+#### 文件移动(文件改名)
 ```
 # curl -X MOVE --header 'Destination:http://localhost/index2.html' 'http://localhost/index.html'
 # curl localhost/index2.html
