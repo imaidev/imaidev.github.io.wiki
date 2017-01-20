@@ -31,42 +31,48 @@ nginx配置文件位于/etc/nginx目录；网页位于/usr/share/nginx目录。�
 需要自己建/var/nginx/temp这个目录，或设置为已存在的目录。NGINX支持的WebDav协议并不完整，仅支持PUT DELETE MKCOL COPY MOVE这些http方法，但很多情况下够用了。
 修改配置文件后需要重新加载：
 ```
-# nginx -t
-# nginx -s reload
+$ nginx -t
+$ nginx -s reload
 ```
 有时nginx重新加载时提示PID被锁住，需要执行service nginx restart重启nginx进程。  
 ### 简单测试WebDav
 ```
-# curl localhost
+$ curl localhost
 (屏幕会显示/usr/share/nginx/html/index.html中内容)
-# cp /usr/share/nginx/html/index.html  /usr/share/nginx/html/index2.html
+$ cp /usr/share/nginx/html/index.html  /usr/share/nginx/html/index2.html
 (将首页复制一份，以便测试。如果愿意可以修改一下index2.html的内容)
-# curl localhost/index2.html
+$ curl localhost/index2.html
 (显示新建的index2.thml的内容)
-# curl -X DELETE localhost/index2.html
-# curl localhost/index2.html
+$ curl -X DELETE localhost/index2.html
+$ curl localhost/index2.html
 (这时显示404错误，表明index2.html已经被上一个curl命令删除了)
 ```
 到这时就表明WebDav已经启用成功了。因为一般的http协议是不能删除网页的。  
 如果nginx提示```403 Forbidden```说明nginx进程对于```html-webdav```目录没有写权限。增加写权限的命令：
 ```
-# chmod 777 html-webdav
+$ chmod 777 html-webdav
 ```
-```html-webdav```目录的权限应为```drwxrwxrwx```。设定之前的权限是```drwxr-xr-x```。
+```html-webdav```目录的权限应为```drwxrwxrwx```。设定之前的权限是```drwxr-xr-x```   
 
-### 其他WebDav方法测试
+### 其他WebDav方法测试  
 
-#### 文件移动(文件改名)
-
-####创建目录
+### 文件移动(文件改名)  
 ```
-# curl -X MKCOL 'http://localhost/webdav/'
+$ curl -X MOVE --header 'Destination:http://localhost/index2.html' 'http://localhost/index.html'
+$ curl localhost/index2.html
+可以看到index2.html又有了。实测MOVE方法的返回值是204，可能与nginx的webdav模块的实现有关。
+```
+####创建目录  
+
+```
+$ curl -X MKCOL 'http://localhost/webdav/'
 (webdav后面的斜线必须要)
 ```
 ####上传文件
+
 ```
-# curl -T '/etc/hosts' 'http://localhost/'
-# curl localhost/hosts
+$ curl -T '/etc/hosts' 'http://localhost/'
+$ curl localhost/hosts
 (可以看到hosts文件的内容)
 ```
 由于开启了nginx的文件列表功能，也可以直接在浏览器上查看http://localhost/或http://localhost/webdav/。最后的斜线要有。
@@ -74,7 +80,7 @@ nginx配置文件位于/etc/nginx目录；网页位于/usr/share/nginx目录。�
 ### imaicloud对于WebDav的支持
 webdav.imaicloud.com已开启WebDav支持。如使用下面的命令测试创建目录：
 ```
-curl -X MKCOL 'http://webdav.imaicloud.com/webb/'
+$ curl -X MKCOL 'http://webdav.imaicloud.com/webb/'
 ```
 实际测试中碰到了CORS跨域问题。因为原来设置CORS时没有考虑到MKCOL、DELETE等WebDav方法。修改了nginx配置文件，如：
 ```
