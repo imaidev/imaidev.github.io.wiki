@@ -135,4 +135,8 @@ function loadXMLDoc() {
 		})
 	}
 ```
+除了本地部署nginx+webdav模块外，还可以直接使用http://webdav.imaicloud.com进行测试。如：
+```
+$ curl -T '/etc/hosts' http://webdav.imaicloud.com/
+```
 
