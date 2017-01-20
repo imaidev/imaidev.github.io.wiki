@@ -32,7 +32,9 @@ imaicloud.com,www.imaicloud.com,dockerui.imaicloud.com,dev.imaicloud.com,etherca
 ```
 ### 方式二：通过命令行
 ```
-$ sudo certbot certonly --webroot -w /opt/nginx/html-imaicloud/ -d imaicloud.com -d www.imaicloud.com -d dockerui.imaicloud.com -d dev.imaicloud.com -d ethercalc.imaicloud.com -d etcd.imaicloud.com -d couchdb.imaicloud.com -d uba.imaicloud.com -d registry.imaicloud.com -d mail.imaicloud.com -d service.imaicloud.com
+$ sudo certbot certonly --webroot -w /opt/nginx/html-imaicloud/ -d imaicloud.com -d www.imaicloud.com  \
+  -d dev.imaicloud.com -d uba.imaicloud.com -d registry.imaicloud.com -d mail.imaicloud.com \ 
+ -d service.imaicloud.com -d iam.imaicloud.com
 ```
 系统会弹出一个窗口让你确认。
 ### certbot干了什么
