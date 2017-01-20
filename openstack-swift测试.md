@@ -159,6 +159,6 @@ $ curl http://controller:8080/v1/AUTH_43694a2ef90f4a22af23552aa6836b4e/container
 ```
 删除对象：
 ```
- curl -X DELETE http://controller:8080/v1/AUTH_43694a2ef90f4a22af23552aa6836b4e/container1/etc/hosts2 \
+ curl -X DELETE http://controller:8080/v1/AUTH_43694a2ef90f4a22af23552aa6836b4e/container1/etc/hosts \
   -H "X-Auth-Token: $DEMO_TOKEN" 
 ```
