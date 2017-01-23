@@ -64,8 +64,7 @@ PUT /repos/:owner/:repo/contents/:path
 ```
 ```
 $ curl -u "wbwangk:$passwd" -X PUT 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
-     -d '{"message": "my commit message2",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, \
-  "content": "bXkgdXBkYXRlZCBmaWxlIGNvbnRlbnRz", "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
+     -d '{"message": "my commit message2",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, "content": "bXkgdXBkYXRlZCBmaWxlIGNvbnRlbnRz", "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
 ```
 ### 删除文件
 ```
@@ -73,6 +72,5 @@ DELETE /repos/:owner/:repo/contents/:path
 ```
 ```
 $ curl  -u "wbwangk:$passwd" -X DELETE 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
-     -d '{"message": "my commit message3",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, \
-  "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
+     -d '{"message": "my commit message3",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
 ```
