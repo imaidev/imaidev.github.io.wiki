@@ -2,8 +2,12 @@
 参照官方文档```:owner```表示github用户(例如wbwangk)，```:repo```表示库(例如wbwangk.github.io)，```:path```表示库内路径。  
 调用github API需要认证，可参考[这个文档](https://developer.github.com/v3/#authentication)，在本文中采用三种认证方法中最简单的基础认证，即：  
 ```
-$ curl -u "username:$passwd" https://api.github.com
+$ curl -u "username:$PASSWD" https://api.github.com
 $ curl -H "Authorization:Basic $BASE64(username:$passwd)" https://api.github.com
+```
+上述代码中的```$PASSWD```是环境变量，指用户的github密码，下同。可以通过下面的代码设置：
+```
+$ export PASSWD=密码
 ```
 username只开发者登录github的用户id，密码即登录gihub的密码。$BASE64()是个伪代码，只把括号里面的内容进行base64编码([参考](https://github.com/imaidev/imaidev.github.io/wiki/http%E5%9F%BA%E7%A1%80%E8%AE%A4%E8%AF%81%E4%B8%8Eimaicloud))。
 ### 取内容
@@ -53,7 +57,7 @@ $ curl -i -H "Accept: application/vnd.github.VERSION.html" https://api.github.co
 PUT /repos/:owner/:repo/contents/:path
 ```
 ```
-$ curl -u "wbwangk:$passwd" -X PUT https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt \
+$ curl -u "wbwangk:$PASSWD" -X PUT https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt \
             -d '{"message": "my commit message", "committer": {"name": "wbwangk",  "email": "javacup00@163.com"  }, "content": "bXkgbmV3IGZpbGUgY29udGVudHM="}'
 ```
 
@@ -63,7 +67,7 @@ $ curl -u "wbwangk:$passwd" -X PUT https://api.github.com/repos/wbwangk/wbwangk.
 PUT /repos/:owner/:repo/contents/:path
 ```
 ```
-$ curl -u "wbwangk:$passwd" -X PUT 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
+$ curl -u "wbwangk:$PASSWD" -X PUT 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
      -d '{"message": "my commit message2",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, "content": "bXkgdXBkYXRlZCBmaWxlIGNvbnRlbnRz", "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
 ```
 ### 删除文件
@@ -71,6 +75,6 @@ $ curl -u "wbwangk:$passwd" -X PUT 'https://api.github.com/repos/wbwangk/wbwangk
 DELETE /repos/:owner/:repo/contents/:path
 ```
 ```
-$ curl  -u "wbwangk:$passwd" -X DELETE 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
+$ curl  -u "wbwangk:$PASSWD" -X DELETE 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
      -d '{"message": "my commit message3",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
 ```
