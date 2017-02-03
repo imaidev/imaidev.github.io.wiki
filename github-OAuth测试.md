@@ -1,3 +1,4 @@
+github OAuth实现不支持[implicit grant type](https://github.com/settings/tokens/new)，仅支持标准的[authorization code grant type](https://tools.ietf.org/html/rfc6749#section-4.1)。  
 测试sandstorm.io与github的OAuth授权是任何实现的。github的OAuth授权参考[这个文档](https://developer.github.com/v3/oauth/)。
 
 访问[sandstorm.io]，首页上有登录按钮（假定已经注册过sandstorm的用户）。点击登录按钮，屏幕提示的登录方式中有“github login”的按钮。点击按钮后，发出的请求如下：
