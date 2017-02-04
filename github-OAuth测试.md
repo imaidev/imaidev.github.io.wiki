@@ -5,11 +5,7 @@ github OAuth实现不支持[implicit grant type](https://github.com/settings/tok
 ```
 https://github.com/login/oauth/authorize?client_id=e70ac36adf3f539b6f73&scope=user%3Aemail&redirect_uri=https://oasis.sandstorm.io/_oauth/github&state=eyJsb2dpblN0eWxlIjoicmVkaXJlY3QiLCJjcmVkZW50aWFsVG9rZW4iOiJrSUQ1Z25NaXZKUF91VGU0YmMxRnJNVGRwa3hsbDV5dkNoTXFLa2tONEYtIiwiaXNDb3Jkb3ZhIjpmYWxzZSwicmVkaXJlY3RVcmwiOiJodHRwczovL29hc2lzLnNhbmRzdG9ybS5pby8ifQ==
 ```
-将上面的state进行base64解码，发现内容是：
-```
-{"loginStyle":"redirect","credentialToken":"kID5gnMivJP_uTe4bc1FrMTdpkxll5yvChMqKkkN4F-","isCordova":false,"redirectUrl":"https://oasis.sandstorm.io/"}
-```
-state是个不可猜测的随机数，用来防止CSRF攻击。client_id是sandstorm向github申请的。这个请求的其他参数可参考[这个]。(https://developer.github.com/v3/oauth/#parameters)
+state是个不可猜测的随机数，用来防止CSRF攻击。client_id是sandstorm向github申请的。下面会申请自己的clientid，参考“注册应用”一节。这个请求的其他参数可参考[这个](https://developer.github.com/v3/oauth/#parameters)。
 
 sandstorm向github发出上述请求，github可能会弹出的页面有：
  - 弹出登录页面（如果用户还没有登录github）
@@ -33,15 +29,36 @@ access_token=e72e16c7e42f292c6912e7710c838347ae178b4a&scope=user%2Cgist&token_ty
 $ curl -H "Authorization: token OAUTH-TOKEN" https://api.github.com
 $ curl https://api.github.com/?access_token=OAUTH-TOKEN
 ```
-### 注册应用
+### 注册应用和获取token
 登录github后，访问这个链接可以注册应用：https://github.com/settings/applications/new。也可以在登录github后，在屏幕右上角的头像下菜单中通过连续点击```settings/OAuth Applications/Register a new application```来注册应用。  
-注册应用后可以得到Client ID和Client Secret：
+注册过程中输入的callback URL是```http://webdav.imaicloud.com```。注册应用后可以得到Client ID和Client Secret：
 ```
 Client ID
 671ee08a3de5bf9e93bb
 Client Secret
 0e9ca641c834756221b987c157833b3f*****9ba
 ```
+仿照前面sandstorm.io构造自己的请求：
+```
+https://github.com/login/oauth/authorize?client_id=671ee08a3de5bf9e93bb&scope=user%3Arepos&redirect_uri=http://webdav.imaicloud.com&state=3333
+```
+把上面的请求粘贴到浏览器地址栏，回车后如果从来没有授权过，会弹出授权页面，点击```Authorize application```按钮。浏览器被重定向到：
+```
+http://webdav.imaicloud.com/?code=3589f9056eafa0822c31&state=3333
+```
+上面的code就是授权码。如果之前授权过，会直接重定向到上面的地址。
+
+用授权码换取token，构造一个URL:
+```
+https://github.com/login/oauth/access_token?client_id=671ee08a3de5bf9e93bb&client_secret=0e9ca641c834756221b987c157833b3f*****9ba&code=3589f9056eafa0822c31
+```
+把上述URL粘贴到浏览器中回车，会自动下载一个叫access_token的文本文件，里面就是token：
+```
+access_token=5b8010f9058e6a4cf6348661d9f8cc0c*****e0e&scope=&token_type=bearer
+```
+但如果用CURL发出上述请求会报错：``` "error": "incorrect_client_credentials"```，原因不明。
+### 利用token测试github API
+
 
 ### imaicloud.com中的github OAuth授权
 在imaicloud的实现，github OAuth授权由IAM模块负责。IAM负责向github注册client_id，获得临时code，用code换取github访问令牌等。
