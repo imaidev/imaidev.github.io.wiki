@@ -62,7 +62,8 @@ $ curl -u "wbwangk:$PASSWD" -X PUT https://api.github.com/repos/wbwangk/wbwangk.
 ```
 使用token方式认证的请求：
 ```
-$ curl -u "wbwangk:$PASSWD" -X PUT https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt \
+$ curl -X PUT https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test00.txt \
+  -H "Authorization: token 5b8010f9058e6a4cf6348661d9f8cc*****95e0e"  \
             -d '{"message": "my commit message", "committer": {"name": "wbwangk",  "email": "javacup00@163.com"  }, "content": "bXkgbmV3IGZpbGUgY29udGVudHM="}'
 ```
 ### 更新文件
