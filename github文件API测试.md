@@ -60,7 +60,11 @@ PUT /repos/:owner/:repo/contents/:path
 $ curl -u "wbwangk:$PASSWD" -X PUT https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt \
             -d '{"message": "my commit message", "committer": {"name": "wbwangk",  "email": "javacup00@163.com"  }, "content": "bXkgbmV3IGZpbGUgY29udGVudHM="}'
 ```
-
+使用token方式认证的请求：
+```
+$ curl -u "wbwangk:$PASSWD" -X PUT https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt \
+            -d '{"message": "my commit message", "committer": {"name": "wbwangk",  "email": "javacup00@163.com"  }, "content": "bXkgbmV3IGZpbGUgY29udGVudHM="}'
+```
 ### 更新文件
 基本上与创建文件的API相同，只是输入的json串中多了一个"sha"对象，为要更新的文件哈希值。这个sha可以通过“取内容”的API返回。
 ```
