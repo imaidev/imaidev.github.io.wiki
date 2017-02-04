@@ -33,6 +33,16 @@ access_token=e72e16c7e42f292c6912e7710c838347ae178b4a&scope=user%2Cgist&token_ty
 $ curl -H "Authorization: token OAUTH-TOKEN" https://api.github.com
 $ curl https://api.github.com/?access_token=OAUTH-TOKEN
 ```
+### 注册应用
+登录github后，访问这个链接可以注册应用：https://github.com/settings/applications/new。也可以在登录github后，在屏幕右上角的头像下菜单中通过连续点击```settings/OAuth Applications/Register a new application```来注册应用。  
+注册应用后可以得到Client ID和Client Secret：
+```
+Client ID
+671ee08a3de5bf9e93bb
+Client Secret
+0e9ca641c834756221b987c157833b3f*****9ba
+```
+
 ### imaicloud.com中的github OAuth授权
 在imaicloud的实现，github OAuth授权由IAM模块负责。IAM负责向github注册client_id，获得临时code，用code换取github访问令牌等。
 imaicloud的一些应用，如contentedit，需要在网页上通过js访问github API。因此，需要IAM提供一个endpoint，可以通过cookie中IAM令牌换取相应的github访问令牌。
