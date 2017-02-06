@@ -30,7 +30,8 @@ $ curl -H "Authorization: token OAUTH-TOKEN" https://api.github.com
 $ curl https://api.github.com/?access_token=OAUTH-TOKEN
 ```
 ### 注册应用和获取token
-登录github后，访问这个链接可以注册应用：https://github.com/settings/applications/new。也可以在登录github后，在屏幕右上角的头像下菜单中通过连续点击```settings/OAuth Applications/Register a new application```来注册应用。  
+登录github后，访问这个[链接](https://github.com/settings/applications/new)可以注册应用。也可以在登录github后，在屏幕右上角的头像下菜单中通过连续点击```settings/OAuth Applications/Register a new application```来注册应用。  
+
 注册过程中输入的callback URL是```http://webdav.imaicloud.com```。注册应用后可以得到Client ID和Client Secret：
 ```
 Client ID
