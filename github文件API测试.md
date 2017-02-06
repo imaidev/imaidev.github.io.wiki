@@ -83,3 +83,13 @@ DELETE /repos/:owner/:repo/contents/:path
 $ curl  -u "wbwangk:$PASSWD" -X DELETE 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
      -d '{"message": "my commit message3",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
 ```
+
+### 创建库/删除库
+创建一个叫```nameOfRepo```的库：
+```
+$ curl -u wbwangk:$PASSWD -X POST https://api.github.com/user/repos -d '{"name":"nameOfRepo"}'
+```
+删除刚才创建的库：
+```
+$ curl -u wbwangk:$PASSWD -X DELETE https://api.github.com/repos/wbwangk/nameOfRepo
+```
