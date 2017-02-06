@@ -41,26 +41,31 @@ Client Secret
 ```
 仿照前面sandstorm.io构造自己的请求：
 ```
-https://github.com/login/oauth/authorize?client_id=671ee08a3de5bf9e93bb&scope=user%3Arepos&redirect_uri=http://webdav.imaicloud.com&state=3333
+https://github.com/login/oauth/authorize?client_id=671ee08a3de5bf9e93bb&scope=delete_repo&redirect_uri=http://webdav.imaicloud.com&state=3333
 ```
 把上面的请求粘贴到浏览器地址栏，回车后如果从来没有授权过，会弹出授权页面，点击```Authorize application```按钮。浏览器被重定向到：
 ```
 http://webdav.imaicloud.com/?code=3589f9056eafa0822c31&state=3333
 ```
 上面的code就是授权码。如果之前授权过，会直接重定向到上面的地址。
+需要注意的是scope参数，这指定了授权范围。关于scope的详细说明参考[这个文档](https://developer.github.com/v3/oauth/#scopes)。请求中的```scope=delete_repo```表示想获得删除代码库的权限，没有这个权限，下面的删除代码库的API请求将无法执行。
 
-用授权码换取token，构造一个URL:
+用授权码(code)换access token，需要构造一个URL:
 ```
 https://github.com/login/oauth/access_token?client_id=671ee08a3de5bf9e93bb&client_secret=0e9ca641c834756221b987c157833b3f*****9ba&code=3589f9056eafa0822c31
 ```
 把上述URL粘贴到浏览器中回车，会自动下载一个叫access_token的文本文件，里面就是token：
 ```
-access_token=5b8010f9058e6a4cf6348661d9f8cc0c*****e0e&scope=&token_type=bearer
+access_token=5b8010f9058e6a4cf6348661d9f8cc0c*****e0e&scope=delete_repo&token_type=bearer
 ```
-但如果用CURL发出上述请求会报错：``` "error": "incorrect_client_credentials"```，原因不明。
 ### 利用token测试github API
-
-
-### imaicloud.com中的github OAuth授权
-在imaicloud的实现，github OAuth授权由IAM模块负责。IAM负责向github注册client_id，获得临时code，用code换取github访问令牌等。
-imaicloud的一些应用，如contentedit，需要在网页上通过js访问github API。因此，需要IAM提供一个endpoint，可以通过cookie中IAM令牌换取相应的github访问令牌。
+首先利用基础认证的方式创建一个叫```nameOfRepo```的库：
+```
+$ curl -u wbwangk:$PASSWD -X POST https://api.github.com/user/repos -d '{"name":"nameOfRepo"}'
+```
+也可以利用gihhub的界面创建这个nameOfRepo的库。
+利用上面取得的token删除刚才创建的库：
+```
+$ export GITHUB_TOKEN=5b8010f9058e6a4cf6348661d9f8cc0c*****e0e
+$ curl -H "Authorization: token $GITHUB_TOKEN" -X DELETE https://api.github.com/repos/wbwangk/nameOfRepo
+```
