@@ -84,12 +84,12 @@ $ curl  -u "wbwangk:$PASSWD" -X DELETE 'https://api.github.com/repos/wbwangk/wbw
      -d '{"message": "my commit message3",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
 ```
 
-### 创建库/删除库
-创建一个叫```nameOfRepo```的库：
+### 利用token认证访问github文件API
+前面一直使用基础认证方式访问github API，在实际使用时更多的使用gihtub OAuth授权取得access token，然后使用token认证访问github API。具体的参考[github OAuth测试](github OAuth测试)。
+token认证的测试代码如下：
 ```
-$ curl -u wbwangk:$PASSWD -X POST https://api.github.com/user/repos -d '{"name":"nameOfRepo"}'
+$ export GITHUB_TOKEN=81b99d09ae5c79eca69ba1cdbe46a7*****5e83d
+$ curl -H "Authorization: token $GITHUB_TOKEN" -X DELETE 'https://api.github.com/repos/wbwangk/wbwangk.github.io/contents/test.txt' \
+     -d '{"message": "my commit message3",  "committer": {"name": "wbwangk", "email": "javacup00@163.com" }, "sha": "1fe562cfeaf28f2b7345e2f94e8676bc581a7a18"}'
 ```
-删除刚才创建的库：
-```
-$ curl -u wbwangk:$PASSWD -X DELETE https://api.github.com/repos/wbwangk/nameOfRepo
-```
+需要注意的是，上述代码中使用了环境变量GITHUB_TOKEN，引用环境变量必须使用双引号标记字符串。
