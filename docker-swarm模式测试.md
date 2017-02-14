@@ -28,11 +28,17 @@ $ docker swarm join-token worker
 ### 3.创建服务
 ```
 docker service create --replicas 2 --name helloworld alpine ping qq.com
-docker service create --replicas 2 --name nginx --publish 8084:80 nginx
+docker service create --replicas 2 --name my-nginx --publish 8084:80 nginx
 ```
 --publish参数使nginx服务对swarm之外暴露了8084端口。可以通过swarm集群任何节点的8084端口都可以访问nginx服务，即使这个节点没有分配到nginx容器。
+--replicas定义了任务数量。
 swarm集群对外暴露端口使用的ingress网络。而swarm内部通信使用overlay网络。
 上述命令只能在管理节点执行。
+### 4.更新服务
+```
+docker service update --replicas 3 my-nginx
+```
+上述命令将nginx服务的任务数改成了3个。
 ### 查看服务
 ```
 docker service ls
@@ -41,11 +47,11 @@ docker service ps helloworld
 会显示容器和节点清单。到具体节点，也可用docker ps命令查看节点内的容器。
 ### 4.服务的扩容（水平扩展）
 ```
-docker service scale nginx=3
+docker service scale my-nginx=3
 ```
 ### 5.删除服务
 ```
-docker service rm nginx
+docker service rm my-nginx
 ```
 # swarm服务的ingress网络模式
 ### ingress网络
