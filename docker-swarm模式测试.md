@@ -51,11 +51,13 @@ sr9mvhq7956m  my-nginx.1      nginx:latest  worker1  Running        Running 21 m
 ```
 会显示容器和节点清单。到具体节点，也可用docker ps命令查看节点内的容器。
 
-### 4.更新服务
+### 更新服务
 ```
 docker service update --replicas 3 my-nginx
 ```
-上述命令将nginx服务的任务数改成了3个。### 4.服务的扩容（水平扩展）
+上述命令将nginx服务的任务数改成了3个。
+
+### 4.服务的扩容（水平扩展）
 ```
 docker service scale my-nginx=3
 ```
@@ -63,6 +65,7 @@ docker service scale my-nginx=3
 ```
 docker service rm my-nginx
 ```
+
 # swarm服务的ingress网络模式
 ### ingress网络
 创建服务时使用--publish参数来定义网络模式。在这一网络模式下，所有swarm节点均监听指定的外部网络端口，然后把请求反向代理到容器，即使这个节点上没有运行服务的容器。如下图（暴露的8080端口）：
