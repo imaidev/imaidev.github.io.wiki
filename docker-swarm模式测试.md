@@ -65,7 +65,7 @@ $ docker service update \
 ```
 查看服务暴露的端口：
 ```
-$ docker service inspect --format="{{json .Endpoint.Spec.Ports}}" nginx
+$ docker service inspect --format="{{json .Endpoint.Spec.Ports}}" my-nginx
 [{"Protocol":"tcp","TargetPort":80,"PublishedPort":8084}]
 ```
 使用外部负载均衡器下的ingress网络示意图(暴露的8080端口)：
