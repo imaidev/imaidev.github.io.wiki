@@ -60,8 +60,9 @@ docker service create --name frontend --label ingress=true --label ingress.dnsna
   --label ingress.targetport=80 --network frontends nginx
 ```
 被测试的服务要加入的overlay网络是frontends。要使路由功能起作用，swarm服务必须定义以下三个label：
+```
  - ingress=true
  - ingress.dnsname=<your service's external DNS name>
  - ingress.targetport=<your service's externally-facing port>
-
+```
 nginx的对外服务端口是80，如果换成redis，则应是：```ingress.targetport=6379```。  
