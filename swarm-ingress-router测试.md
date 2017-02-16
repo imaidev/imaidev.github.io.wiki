@@ -1,20 +1,23 @@
 根据docker service label中定义的域名将请求路由到docker swarm模式的服务。这是[项目地址](https://github.com/tpbowden/swarm-ingress-router)。
 ### 概述
-这个应用由三个服务构成：
+这个应用由三个服务构成：  
  - redis，缓存label中定义的域名和相关元数据
  - collector，收集docker元数据，如相关label，把数据放入redis
  - route server，将http请求路由到对应的服务中
-应用用到两个docker镜像：
+
+应用用到两个docker镜像：  
  - redis:3.2-alpine
  - tpbowden/swarm-ingress-router，其中包含了collector和route server
+
 测试时使用nginx镜像，充当路由的目标服务。
 ### 前提环境
 swarm-ingress-router只能运行在docker swarm模式集群中，需要docker引擎版本大于1.12。docker swarm模式集群的搭建参考文档[docker swarm模式测试](https://github.com/imaidev/imaidev.github.io/wiki/docker-swarm%E6%A8%A1%E5%BC%8F%E6%B5%8B%E8%AF%95)。  
 下面的所有命令均运行在docker swarm模式集群的主节点上。
 ### 创建overlay网络
-需要创建两个overlay网络：
+需要创建两个overlay网络：  
  - router-management，用于连接swarm-ingress-router的三个服务（redis、collector和route server）
  - frontends，用于连接route server和多个充当路由目标的服务(本次测试的nginx)
+
 创建overlay网络的命令：
 ```
 docker network create --driver=overlay frontends
