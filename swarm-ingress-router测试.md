@@ -1,11 +1,11 @@
 根据docker service label中定义的域名将请求路由到docker swarm模式的服务。这是[项目地址](https://github.com/tpbowden/swarm-ingress-router)。
 ### 概述
-这个应用由三个服务构成：  
+swarm ingress router应用由三个服务构成：  
  - redis，缓存label中定义的域名和相关元数据
  - collector，收集docker元数据，如相关label，把数据放入redis
  - route server，将http请求路由到对应的服务中
 
-应用用到两个docker镜像：  
+swarm ingress router应用用到两个docker镜像：  
  - redis:3.2-alpine
  - tpbowden/swarm-ingress-router，其中包含了collector和route server
 
