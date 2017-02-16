@@ -63,4 +63,5 @@ docker service create --name frontend --label ingress=true --label ingress.dnsna
  - ```ingress=true```
  - ```ingress.dnsname=<your service's external DNS name>```
  - ```ingress.targetport=<your service's externally-facing port>```
+
 nginx的对外服务端口是80，如果换成redis，则应是：```ingress.targetport=6379```。  
