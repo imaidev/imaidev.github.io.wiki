@@ -164,50 +164,21 @@ $ curl http://controller:8080/v1/AUTH_43694a2ef90f4a22af23552aa6836b4e/container
 ```
 
 ## swift多用户测试
-创建另外的两个用户wbwang和webb：
+
+#### 为demo项目增加额外用户
+先额外创建一个wbwang用户，并给wbwang用户赋予demo项目和user角色权限：
 ```
 $ cd /home/webb
 $ . admon-openrc
 $ openstack user create --domain default --password-prompt wbwang
-+---------------------+----------------------------------+
-| Field               | Value                            |
-+---------------------+----------------------------------+
-| domain_id           | default                          |
-| enabled             | True                             |
-| id                  | a3888f22e0ab46688ae530df8249b4df |
-| name                | wbwang                           |
-| password_expires_at | None                             |
-+---------------------+----------------------------------+
-$ openstack role add --project demo --user wbwang user   (给用户wbwang增加角色user和项目demo)
-$ openstack user create --domain default --password-prompt webb
-+---------------------+----------------------------------+
-| Field               | Value                            |
-+---------------------+----------------------------------+
-| domain_id           | default                          |
-| enabled             | True                             |
-| id                  | a6858869db7745e08aba1b8082feb40c |
-| name                | webb                             |
-| password_expires_at | None                             |
-+---------------------+----------------------------------+
-$ openstack role add --project demo --user webb user   (给用户webb增加角色user和项目demo)
+$ openstack role add --project demo --user wbwang user
 ```
-为两个新用户wbwang和webb创建环境变量脚本，wbwang-openrc:
+为新用户wbwang创建环境变量脚本，wbwang-openrc:
 ```
 export OS_PROJECT_DOMAIN_NAME=default
 export OS_USER_DOMAIN_NAME=default
 export OS_PROJECT_NAME=demo
 export OS_USERNAME=wbwang
-export OS_PASSWORD=vagrant
-export OS_AUTH_URL=http://controller:5000/v3
-export OS_IDENTITY_API_VERSION=3
-export OS_IMAGE_API_VERSION=2
-```
-webb-openrc:
-```
-export OS_PROJECT_DOMAIN_NAME=default
-export OS_USER_DOMAIN_NAME=default
-export OS_PROJECT_NAME=demo
-export OS_USERNAME=webb
 export OS_PASSWORD=vagrant
 export OS_AUTH_URL=http://controller:5000/v3
 export OS_IDENTITY_API_VERSION=3
@@ -224,7 +195,8 @@ container12
 owncloud
 webb
 ```
-发现webb2容器已经删除。说明容器属于项目，而不属于用户。
+发现webb2容器已经删除。说明容器属于项目，而不属于用户。demo用户和wbwang用户都可以维护demo项目的容器、对象等。
+#### 一个用户可以管理多个项目
 创建新项目docker：
 ```
 $ . admin-openrc
@@ -235,3 +207,26 @@ $ openstack project create --domain default \
 ```
 $ openstack role add --project docker --user wbwang user  
 ```
+为wbwang用户创建新的环境变量脚本wbwang-openrc2:
+```
+export OS_PROJECT_DOMAIN_NAME=default
+export OS_USER_DOMAIN_NAME=default
+export OS_PROJECT_NAME=docker
+export OS_USERNAME=wbwang
+export OS_PASSWORD=vagrant
+export OS_AUTH_URL=http://controller:5000/v3
+export OS_IDENTITY_API_VERSION=3
+export OS_IMAGE_API_VERSION=2
+```
+测试一下新项目docker：
+```
+$ openstack container create docker0
+$ swift list
+docker0
+```
+使用justniffer跟踪了一下swift的REST API，发现执行了两个PUT调用：
+```
+PUT /sdc/544/AUTH_e7f1341ccc1f43a29a29eaa9222fe4d6/docker2 HTTP/1.1
+PUT /sdd/544/AUTH_e7f1341ccc1f43a29a29eaa9222fe4d6/docker2 HTTP/1.1
+```
+怀疑是因为有两个swift对象节点，所以调用了两次。
