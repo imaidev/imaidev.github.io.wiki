@@ -162,3 +162,76 @@ $ curl http://controller:8080/v1/AUTH_43694a2ef90f4a22af23552aa6836b4e/container
  curl -X DELETE http://controller:8080/v1/AUTH_43694a2ef90f4a22af23552aa6836b4e/container1/etc/hosts \
   -H "X-Auth-Token: $DEMO_TOKEN" 
 ```
+
+## swift多用户测试
+创建另外的两个用户wbwang和webb：
+```
+$ cd /home/webb
+$ . admon-openrc
+$ openstack user create --domain default --password-prompt wbwang
++---------------------+----------------------------------+
+| Field               | Value                            |
++---------------------+----------------------------------+
+| domain_id           | default                          |
+| enabled             | True                             |
+| id                  | a3888f22e0ab46688ae530df8249b4df |
+| name                | wbwang                           |
+| password_expires_at | None                             |
++---------------------+----------------------------------+
+$ openstack role add --project demo --user wbwang user   (给用户wbwang增加角色user和项目demo)
+$ openstack user create --domain default --password-prompt webb
++---------------------+----------------------------------+
+| Field               | Value                            |
++---------------------+----------------------------------+
+| domain_id           | default                          |
+| enabled             | True                             |
+| id                  | a6858869db7745e08aba1b8082feb40c |
+| name                | webb                             |
+| password_expires_at | None                             |
++---------------------+----------------------------------+
+$ openstack role add --project demo --user webb user   (给用户webb增加角色user和项目demo)
+```
+为两个新用户wbwang和webb创建环境变量脚本，wbwang-openrc:
+```
+export OS_PROJECT_DOMAIN_NAME=default
+export OS_USER_DOMAIN_NAME=default
+export OS_PROJECT_NAME=demo
+export OS_USERNAME=wbwang
+export OS_PASSWORD=vagrant
+export OS_AUTH_URL=http://controller:5000/v3
+export OS_IDENTITY_API_VERSION=3
+export OS_IMAGE_API_VERSION=2
+```
+webb-openrc:
+```
+export OS_PROJECT_DOMAIN_NAME=default
+export OS_USER_DOMAIN_NAME=default
+export OS_PROJECT_NAME=demo
+export OS_USERNAME=webb
+export OS_PASSWORD=vagrant
+export OS_AUTH_URL=http://controller:5000/v3
+export OS_IDENTITY_API_VERSION=3
+export OS_IMAGE_API_VERSION=2
+```
+使用wbwang用户删除某个容器：
+```
+$ . wbwang-openrc
+$ swift delete webb2
+$ . webb-openrc
+$ swift list
+container1
+container12
+owncloud
+webb
+```
+发现webb2容器已经删除。说明容器属于项目，而不属于用户。
+创建新项目docker：
+```
+$ . admin-openrc
+$ openstack project create --domain default \
+  --description "Docker Project" docker
+```
+为wbwang用户增加访问新项目docker的权限：
+```
+$ openstack role add --project docker --user wbwang user  
+```
