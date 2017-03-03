@@ -22,7 +22,7 @@ Welcome to the CP201X USB to UART Bridge Driver Installer
 
 安装成功后在设备管理器中出现新的设备：  
 端口(COM和LTP)
-  - Silicon Labs CP210x USB to UART Bridge(COM5)
+ - Silicon Labs CP210x USB to UART Bridge(COM5)
 
 putty是一个通用的终端软件，它支持从串口读数据。打开putty，在Session选项中：  
 connection type选Serial（默认SSH），Serial line输入COM5，Speed输入115200，Saved Sessions输入wifi-sniffer，点save按钮.
