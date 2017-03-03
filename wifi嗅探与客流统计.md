@@ -305,6 +305,7 @@ MapReduce(MR)的一个重要目标是计算出一个顾客是新顾客还是老�
  - 日报(mysql)  
 日客流、新顾客数、老顾客数、停留时长
  - 月报(mysql)
+
 ##九、规划方案
 ####整体架构
 ![](https://raw.githubusercontent.com/imaidev/imaidev.github.io/master/img/wifi-sniffer.png)
