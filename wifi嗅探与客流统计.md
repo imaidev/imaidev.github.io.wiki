@@ -15,7 +15,7 @@ TZ006只带了一个wifi模块，不得不在嗅探模式和上传模式间切�
 
 相当于自带了一个小PC，并装好了驱动和上传程序。288元。
 
-我们选择了TZ001作为烟草零售POS的配套wifi探针。需要云pos客户端从USB读数据，使用UDP协议上传到云端。
+我们选择了TZ001作为烟草零售POS的配套wifi探针。需要云pos客户端从USB读数据，使用UDP协议上传到云端。github目录[/wifi-sniffer](https://github.com/imaidev/imaidev.github.io/tree/master/wifi-sniffer)下保存有TZ001的配套软件。
 ##三、对TZ001的测试
 将TZ001插入PC的USB口，需要安装USB转串口的驱动程序。执行CP210xVCPInstaller_x64.exe，安装窗口提示：  
 Welcome to the CP201X USB to UART Bridge Driver Installer
