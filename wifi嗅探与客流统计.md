@@ -283,3 +283,5 @@ MapReduce(MR)的一个重要目标是计算出一个顾客是新顾客还是老�
 探针id、mac地址、进入时间、离开时间、停留时间、计数
  - 日报  
 日客流、新顾客数、老顾客数、停留时长
+
+![](https://raw.githubusercontent.com/imaidev/imaidev.github.io/master/img/wifi-sniffer.svg)
