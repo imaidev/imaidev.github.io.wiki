@@ -309,3 +309,5 @@ MapReduce(MR)的一个重要目标是计算出一个顾客是新顾客还是老�
 ##九、规划方案
 ####整体架构
 ![](https://raw.githubusercontent.com/imaidev/imaidev.github.io/master/img/wifi-sniffer.png)
+
+前端应用负责渲染出网页，将redis、mysql中的数据展现给店主看。还需要开发出展现全市数据的网页。
