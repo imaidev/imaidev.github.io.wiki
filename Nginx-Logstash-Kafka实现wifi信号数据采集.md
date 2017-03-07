@@ -27,6 +27,12 @@ cd /opt/logstash/
 ```
 ##kafka消费端启动
 事先在该服务器安装kafka客户端，仅用于kafka消费验证<br>
+编辑/etc/hosts，添加zookeeper三个节点的域名映射：
+```
+10.0.14.205 idap-agent-205.idap.com
+10.0.14.206 idap-agent-206.idap.com
+10.0.14.207 idap-agent-207.idap.com
+```
 进入kafka安装目录：
 ```
 ./bin/kafka-console-consumer.sh --zookeeper 10.0.14.202:2181,10.0.14.203:2181,10.0.14.204:2181 --from-beginning --topic wifi_sniffer
