@@ -304,5 +304,5 @@ MapReduce(MR)的一个重要目标是计算出一个顾客是新顾客还是老�
 ##九、规划方案
 ####整体架构
 ![](https://raw.githubusercontent.com/imaidev/imaidev.github.io/master/img/wifi-sniffer.png)
-
+上图中：spark流计算的输出：1.在店人数写入redis；2.进店/出店消息写入kafka。批量计算的输入：1.kafka中的出店消息；2.历史mac地址清单。批量计算的输出：1.更新历史mac地址；2.日报写入mysql。  
 前端应用负责渲染出网页，将redis、mysql中的数据展现给店主看。还需要开发出展现全市数据的网页。
