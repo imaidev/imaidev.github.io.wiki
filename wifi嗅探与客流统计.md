@@ -234,7 +234,40 @@ logstash有个UDP输入插件，可以解析UDP数据。logstash的输出插件�
 48cd02|14:2D:27:8E:84:ED|FF:FF:FF:FF:FF:FF|00|04|9|-85|Mar 1, 2017 8:34:59 AM
 ```
 开始是探针id，然后是来自串口的wifi探测数据，最后是时间。
-
+losgstash的配置文件：
+```
+input{
+    udp{
+        port=>9999 #监听本机的9999端口，接收udp信息
+    }
+}
+filter{
+        mutate{
+                split=>{"message"=>"|"}     #按照字符”|”分隔，并为每个分隔的数据设置field
+                add_field =>{ "COL1"=> "%{[message][0]}" }
+                add_field =>{ "COL2"=> "%{[message][1]}" }
+                add_field =>{ "COL3"=> "%{[message][2]}" }
+                add_field =>{ "COL4"=> "%{[message][3]}" }
+                add_field =>{ "COL5"=> "%{[message][4]}" }
+                add_field =>{ "COL6"=> "%{[message][5]}" }
+                add_field =>{ "COL7"=> "%{[message][6]}" }
+                add_field =>{ "COL8"=> "%{[message][7]}" }
+                remove_field => ["message"]
+        }
+}
+output{
+    stdout{
+         codec=>rubydebug
+    }
+    file{
+        path=>"/opt/logstash/file/wifi_sniffer.log"
+    }
+    kafka{
+         topic_id => "wifi_sniffer"
+         bootstrap_servers => "10.0.14.205:6667,10.0.14.206:6667,10.0.14.207:6667"
+    }
+}
+```
 ####java直接处理UDP数据
 用java直接处理UDP数据也不难，只是对框架要求高。需要用到netty框架。  
 Java处理UDP数据的设想：  
