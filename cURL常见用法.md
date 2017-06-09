@@ -82,6 +82,10 @@ Connection: keep-alive
 127.0.0.1       block2  block2
 127.0.0.1       localhost
 ```
+#### 访问https地址
+```
+curl --cacert /etc/ipa/ca.crt https://c7007.ambari.apache.org/KdcProxy
+```
 #### json格式化显示
 安装 jq
 ```
