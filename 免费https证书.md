@@ -75,10 +75,4 @@ letsencrypt官方建议每天执行以上代码两次。如果证书未到期，
 每个域名每周可以申请20个证书。每个证书最多包含100个子域名。即每周最多为2000个子域名申请证书。证书的内容（指域名、ip等）不变的情况下重新申请称为renew，每周最多可以renew5次。  
 letsencrypt的证书有效期为3个月。等距离到期不到1个月时可以续订(renew)。
 
-### 另外：OpenSSL介绍
-Mozialla的trust store：https://hg.mozilla.org/mozilla-central/raw-file/tip/security/nss/lib/ckfw/builtins/certdata.txt（专属格式）
-CURL有一个PEM格式的镜像库：http://curl.haxx.se/docs/caextract.html
-
-Most users turn to OpenSSL because they wish to configure and run a web server that supports SSL. That process consists of three steps: (1) generate a strong private key, (2) create a Certificate Signing Request (CSR) and send it to a CA, and (3) install the CA-provided certificate in your web server.
-
-Creating a new CA involves several steps: configuration, creation of a directory structure and initialization of the key files, and finally generation of the root key and certificate. This section describes the process as well as the common CA operations.
+[另一篇不使用certbot获取let's encrypt证书的文章](https://imququ.com/post/letsencrypt-certificate.html)  
