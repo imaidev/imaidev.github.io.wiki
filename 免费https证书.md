@@ -75,4 +75,4 @@ letsencrypt官方建议每天执行以上代码两次。如果证书未到期，
 每个域名每周可以申请20个证书。每个证书最多包含100个子域名。即每周最多为2000个子域名申请证书。证书的内容（指域名、ip等）不变的情况下重新申请称为renew，每周最多可以renew5次。  
 letsencrypt的证书有效期为3个月。等距离到期不到1个月时可以续订(renew)。
 
-[另一篇不使用certbot获取let's encrypt证书的文章](https://imququ.com/post/letsencrypt-certificate.html)  
+另一篇不使用certbot获取let's encrypt证书的文章:[1](https://imququ.com/post/letsencrypt-certificate.html)或[2](https://kikoroc.com/2016/09/23/letsencrypt-https.html)  
