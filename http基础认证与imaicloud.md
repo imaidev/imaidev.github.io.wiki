@@ -20,13 +20,13 @@ curl -u "wbwang:123456a?" https://xxxxxxx
 
 ## http基础认证密码文件
 apache http server内置一个htpasswd工具来生成密码文件。使用密码文件而不是直接在服务器上存明文是为了防止密码泄漏。
-htpasswd的安装（apt-get也可换成yum）：
+htpasswd的安装之ubuntu：
 ```
 $ apt-get install apache2-utils
 ```
-或
+htpasswd的安装之centos：
 ```
-$ apt-get install httpd
+$ yum install httpd-tools
 ```
 使用htpasswd生成密码文件：
 ```
