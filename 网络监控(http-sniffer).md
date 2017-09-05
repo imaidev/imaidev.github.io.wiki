@@ -34,3 +34,13 @@ centos下的安装参加[这个](http://justniffer.sourceforge.net/#!/install)�
 ```
 # justniffer -i enp0s8 -r -p "port 80"
 ```
+
+#### centos7.3下编译
+```
+$ git clone https://github.com/onotelli/justniffer.git
+$ cd justniffer
+$ yum install gcc-c++ libpcap libpcap-devel boost boost-devel
+$ ./configure
+$ make
+$ make install
+```
