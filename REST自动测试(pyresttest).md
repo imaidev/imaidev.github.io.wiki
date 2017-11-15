@@ -80,7 +80,7 @@ curl -s http://localhost:8000/api/person/2/ | python -m json.tool
 ```
 大致的解释：每个"- test:"代表一个测试，会发起一次REST请求；紧跟的对象往往是定义请求的内容；validators定义更复杂的验证逻辑，否则仅能通过响应状态码来确定测试是否通过；expected定义预期值；jsonpath_mini是提取语法用于从响应json串中提取值。
 
-###测试1：首个冒烟测试
+### 测试1：首个冒烟测试
 在/opt/pyresttest/pyresttes目录下建立test.yaml文件，文件内容：
 ```
 ---
