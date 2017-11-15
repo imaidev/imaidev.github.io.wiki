@@ -5,6 +5,13 @@
 $ apt-get install python-pycurl
 $ pip install pyresttest
 ```
+centos7下安装：
+```
+$ yum install python-pycurl
+$ yum -y install epel-release
+$ yum install python-pip
+$ pip install pyresttest
+```
 ### 安装测试REST服务器
 pyresttest库自带了测试用的REST服务器。
 ```
