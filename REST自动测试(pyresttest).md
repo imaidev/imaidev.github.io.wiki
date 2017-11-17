@@ -328,12 +328,6 @@ compare: {header: 'content-type', expected: 'application/json'}
     - url: "/"
 
 - test:
-    - name: "create a directory"
-    - url: "/pyresttest/"
-    - method: "MKCOL"
-    - expected_status: [200,201]
-
-- test:
     - name: "upload a file"
     - url: "/pyresttest/uploadfile.txt"
     - method: "PUT"
@@ -344,19 +338,8 @@ compare: {header: 'content-type', expected: 'application/json'}
     - url: "/pyresttest/uploadfile.txt"
 
 - test:
-    - name: "change name to uploadfile2.txt"
+    - name: "delete uploadfile.txt"
     - url: "/pyresttest/uploadfile.txt"
-    - method: "MOVE"
-    - headers: {"Destination": "/pyresttest/uploadfile2.txt"}
-    - expected_status: [204]
-
-- test:
-    - name: "get uploadfile2.txt"
-    - url: "/pyresttest/uploadfile2.txt"
-
-- test:
-    - name: "delete uploadfile2.txt"
-    - url: "/pyresttest/uploadfile2.txt"
     - method: "DELETE"
 
 - test:
@@ -367,5 +350,5 @@ compare: {header: 'content-type', expected: 'application/json'}
 执行：
 ```
 $ pyresttest http://webdav.imaicloud.com webdav.yaml
-Test Group Default SUCCEEDED: : 8/8 Tests Passed!
+Test Group Default SUCCEEDED: : 5/5 Tests Passed!
 ```
