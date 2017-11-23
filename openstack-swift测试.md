@@ -230,3 +230,126 @@ PUT /sdc/544/AUTH_e7f1341ccc1f43a29a29eaa9222fe4d6/docker2 HTTP/1.1
 PUT /sdd/544/AUTH_e7f1341ccc1f43a29a29eaa9222fe4d6/docker2 HTTP/1.1
 ```
 怀疑是因为有两个swift对象节点，所以调用了两次。
+
+## 应用与swift集成
+#### 需求
+1. 用户认证由应用负责，根据应用的当前用户id向keystone注册用户A
+2. 为用户A创建一个项目B，并授权用户A访问项目B
+3. 以用户A的密码向keystone换取令牌
+4. 以令牌存取项目B，如创建容器或上下载文件
+### 创建用户和授权
+在创建用户前需要取得keystone的管理员令牌。可以象前文那样用管理员的口令换取，也可以使用超级令牌。超级令牌定义在keystone配置文件`/etc/keystone/keystone.conf`中：
+```conf
+[DEFAULT]
+admin_token = fa2618fad62bbdcc7042
+```
+下文中的`http://controller:35357/v3`是keystone的管理端点。关于keystone API的详细描述可参考文档[Identity API v3](https://developer.openstack.org/api-ref/identity/v3/)。  
+#### 创建用户
+下面json串中的项目和域都是`default`。
+```
+curl -X POST http://controller:35357/v3/users -H "X-Auth-Token: fa2618fad62bbdcc7042" \
+    -H "Content-Type: application/json" \
+-d '
+{
+    "user": {
+        "default_project_id": "cb5213ffa34d4fb2b9fdd3d720d7676c",
+        "domain_id": "027f20c08b4744db836eb448e0a8af6a",
+        "enabled": true,
+        "name": "wbwangk",
+        "password": "1"
+    }
+}'
+```
+响应：
+```json
+{"user": {"password_expires_at": null, "name": "wbwangk", "links": {"self": "http://controller:35357/v3/users/e3ba0430c5304ac18d13e0f9ad2dfe8c"}, "domain_id": "027f20c08b4744db836eb448e0a8af6a", "enabled": true, "id": "e3ba0430c5304ac18d13e0f9ad2dfe8c", "default_project_id": "cb5213ffa34d4fb2b9fdd3d720d7676c"}}
+```
+#### 创建项目
+```
+$ curl -X POST http://controller:35357/v3/projects  \
+ -H "X-Auth-Token: fa2618fad62bbdcc7042" \
+ -H "Content-Type: application/json" \
+-d '
+{
+    "project": {
+        "description": "My new project",
+        "domain_id": "027f20c08b4744db836eb448e0a8af6a",
+        "enabled": true,
+        "is_domain": false,
+        "name": "wbwangProject2"
+    }
+}'
+```
+从响应中可以看到这个新建项目`wbwangProject2`的URI：
+```
+"http://controller:35357/v3/projects/cb5213ffa34d4fb2b9fdd3d720d7676c
+```
+#### 用户对项目的访问授权
+keystone的角色API的基本格式是：
+```
+PUT /v3/projects/{project_id}/users/{user_id}/roles/{role_id}
+```
+下面URI中项目是`wbwangproject2`、用户是`wbwangk`、角色是`user`。下面命令的含义是，用户wbwangk在`wbwangproject2`项目中充当`user`角色。与`user`角色相对，还有`admin`角色。  
+```
+$ curl -X PUT http://controller:35357/v3/projects/cb5213ffa34d4fb2b9fdd3d720d7676c/users/e3ba0430c5304ac18d13e0f9ad2dfe8c/roles/e6c4354eb7464a7090f5117d98eb11fc  \
+ -H "X-Auth-Token: fa2618fad62bbdcc7042" 
+```
+### 访问swift
+下面测试用户`wbwangk`在项目`wbwangproject2`下创建容器。  
+#### 获取令牌
+用户`wbwangk`要存取swift，必须先获取个人令牌。他不可能像管理员一样使用超级令牌。  
+下面用curl示范了以用户凭据(wbwangk:1)换取令牌。令牌通过http标头`X-Subject-Token`的形式通过响应返回给调用者。  
+```
+token=$(\
+curl -X POST http://controller:35357/v3/auth/tokens \
+    -s \
+    -i \
+    -H "Content-Type: application/json" \
+    -d '
+{
+    "auth": {
+        "identity": {
+            "methods": [
+                "password"
+            ],
+            "password": {
+                "user": {
+                    "domain": {
+                        "name": "default"
+                    },
+                    "name": "wbwangk",
+                    "password": "1"
+                }
+            }
+        },
+        "scope": {
+            "project": {
+                "domain": {
+                    "name": "default"
+                },
+                "name": "wbwangproject2"
+            }
+        }
+    }
+}' | grep ^X-Subject-Token: | awk '{print $2}' )
+```
+#### 创建容器
+项目`wbwangproject2`的id是`cb5213ffa34d4fb2b9fdd3d720d7676c`。下面的命令会在项目下创建名为`wbwangk2`的容器。  
+```
+$ curl -X PUT http://controller:8080/v1/AUTH_cb5213ffa34d4fb2b9fdd3d720d7676c/wbwangk2 \
+ -H "Content-Length: 0" -H "X-Auth-Token: $token"
+```
+swift API的结构是：
+```
+http://controller:8080/v1/AUTH_{project_id}/{container_name}/{object_name}
+```
+而且在`object_name`中还可以带斜杠`/`，从而模拟出文件目录。  
+
+可以查询一下`wbwangproject2`项目下的容器清单：
+```
+$ curl http://controller:8080/v1/AUTH_cb5213ffa34d4fb2b9fdd3d720d7676c \
+  -H "X-Auth-Token: $token"
+wbwangk
+wbwangk2
+```
+上面显示了两个容器名，其中一个是刚刚创建的。  
