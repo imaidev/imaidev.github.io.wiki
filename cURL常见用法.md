@@ -38,7 +38,7 @@ $ curl -b cookiec.txt http://www.linux.com
 直接在命令行上模拟cookie的写法：
 ```
 curl -vX PUT http://127.0.0.1:5984/mydatabase \
-       --cookie AuthSession=YW5uYTo1Nzg2MzU4RTqigPm9-aUOs2Q7qaBZcTRvvOUCHg 
+       --cookie "AuthSession=YW5uYTo1Nzg2MzU4RTqigPm9-aUOs2Q7qaBZcTRvvOUCHg;name=ddd" 
 ```
 #### 上传文件
 以上传couchdb的附件为例演示curl上传文件的功能:
