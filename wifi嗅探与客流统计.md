@@ -5,15 +5,19 @@ IEEE有个[mac地址数据库](http://standards-oui.ieee.org/oui/oui.txt)可以�
 ##二、中科爱讯的wifi嗅探产品简介
 ####TZ001只支持PC，它通过USB插在PC上。  
 PC安装它带的驱动程序后，在windows设备管理器上wifi探针显示为一个串口设备(如COM4或COM5)。需要自己写客户端程序接收来自串口的信号，并通过PC的网络发送到服务器端。88元。
+
 ####TZ006支持PC或安卓手机，通过USB口插在PC或手机(需转换头)。  
 TZ006不通过PC的网络传送上行数据，而是通过wifi热点。通过配置程序来设置通过哪个wifi热点来传输上行数据。上传的协议是UDP，提供了java/PHP的服务器端UDP接收数据的源码，几十行代码就可以。78元。
+
 ####TZ007是TZ006的增强，带有双wifi模块。  
 TZ006只带了一个wifi模块，不得不在嗅探模式和上传模式间切换。导致上行数据不是连续的，默认50秒上传一次数据。TZ007和TZ001的上传数据是连续的，只是一个通过PC的网络，一个通过wifi热点。198元。
+
 ####TZ002是TZ001的增强，可以直接插上网线。  
 相当于自带了一个小PC，并装好了驱动和上传程序。288元。
 
 我们选择了TZ001作为烟草零售POS的配套wifi探针。需要云pos客户端从USB读数据，使用UDP协议上传到云端。
 github目录[/wifi-sniffer](https://github.com/imaidev/imaidev.github.io/tree/master/wifi-sniffer)下保存有TZ001的配套软件。
+
 ##三、对TZ001的测试
 将TZ001插入PC的USB口，需要安装USB转串口的驱动程序。执行CP210xVCPInstaller_x64.exe，安装窗口提示：  
 Welcome to the CP201X USB to UART Bridge Driver Installer
@@ -23,6 +27,7 @@ Welcome to the CP201X USB to UART Bridge Driver Installer
 端口(COM和LTP)
  - Silicon Labs CP210x USB to UART Bridge(COM5)
 ```
+
 putty是一个通用的终端软件，它支持从串口读数据。打开putty，在Session选项中：  
 connection type选Serial（默认SSH），Serial line输入COM5，Speed输入115200，Saved Sessions输入wifi-sniffer，点save按钮.
 
@@ -34,6 +39,7 @@ B4:29:3D:01:11:06|FF:FF:FF:FF:FF:FF|00|04|1|-93
 70:F9:6D:EA:95:D6|74:25:8A:8B:1D:31|02|00|1|-81
 ...
 ```
+
 每一行都是探针侦测到的周边wifi设备发送的信号。  
 以竖线|分隔，第1列是wifi设备的mac地址；第2列是连接到的设备mac地址，一般是无线路由器，FF:FF:FF:FF:FF:FF表示尚未连上热点，如探测请求；第3列是帧大类：管理帧00、控制帧01、数据帧02；第4列是帧小类；第5列是信道(1-14)；第6列是RSSI信号强度，最小是-100(表示最远)。
 
@@ -84,6 +90,7 @@ echo “hello” > /dev/udp/10.10.11.86/9002
 $ apt install socat
 $ echo “hello” | socat - udp4-datagram:10.10.11.86:9002
 ```
+
 ##六、java实现的udp server
 默认监听端口9002，如果要监听其他端口，如8888，可以这样执行：
 ```
@@ -269,6 +276,7 @@ output{
     }
 }
 ```
+
 ####java直接处理UDP数据
 用java直接处理UDP数据也不难，只是对框架要求高。需要用到netty框架。  
 Java处理UDP数据的设想：  
@@ -307,3 +315,4 @@ MapReduce(MR)的一个重要目标是计算出一个顾客是新顾客还是老�
 ![](https://raw.githubusercontent.com/imaidev/imaidev.github.io/master/img/wifi-sniffer.png)
 上图中：spark流计算的输出：1.在店人数写入redis；2.进店/出店消息写入kafka。批量计算的输入：1.kafka中的出店消息；2.历史mac地址清单。批量计算的输出：1.更新历史mac地址；2.日报写入mysql。  
 前端应用负责渲染出网页，将redis、mysql中的数据展现给店主看。还需要开发出展现全市数据的网页。
+
